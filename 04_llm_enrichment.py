@@ -116,7 +116,7 @@ def enrichir_avec_groq(texte):
     prompt = construire_prompt(texte)
 
     response = client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         messages=[
             {
                 "role": "system",
@@ -183,7 +183,7 @@ if catalogue_path.exists():
         resultats.append({
             "@id": ressource.get("@id"),
             "dct:title": ressource.get("dct:title"),
-            "llm_model": "llama-3.1-8b-instant via Groq",
+            "llm_model": "openai/gpt-oss-20b via Groq",
             "llm_description": enrichissement.get("description"),
             "llm_keywords": enrichissement.get("keywords"),
             "llm_concepts": enrichissement.get("concepts"),

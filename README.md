@@ -444,5 +444,5 @@ Approches possibles :
 
 ## 14. Auteur
 
-Yosri Nawach
+Yosri Nawach  
 Élève ingénieur en 1ère année — ENSI
