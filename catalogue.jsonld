@@ -10,6 +10,185 @@
   "dcat:dataset": [
     {
       "@type": "dcat:Dataset",
+      "@id": "urn:ressource:1-interpolation_numerique_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Vide",
+      "dct:creator": "Vide",
+      "dct:issued": "2009-06-16 20:35:38+02:00",
+      "dct:description": "y (= p(x )) = (cid:88) a xj, i = 1,··· ,n+1, = 1   (cid:88) f(x i ) − (cid:88) f(x i )  ",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "cid",
+        "interpolation",
+        "polynˆome",
+        "pts",
+        "eme"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 20,
+      "slides": "Vide",
+      "concepts": [
+        "cid 89",
+        "cid 48",
+        "cid 88",
+        "cid 54",
+        "89 cid"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:C_Numerique__Chapitre_3__to_student_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Aucun titre de diapositive",
+      "dct:creator": "thomas heiser",
+      "dct:issued": "2025-10-20 11:12:54+01:00",
+      "dct:description": "• Les Opérateurs de Transcodage ✓les opérateurs de transcodage,",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "opérateurs",
+        "opérateurs transcodage",
+        "transcodage",
+        "logiques",
+        "appl"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 53,
+      "slides": "Vide",
+      "concepts": [
+        "opérateurs transcodage",
+        "opérateurs aiguillage",
+        "opérations arithmétiques",
+        "aiguillage multiplexeurs",
+        "décodeur vers"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:Chap2-Modèle_Entité_Association_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Microsoft PowerPoint - Chapitre2-Modèle Entité Association",
+      "dct:creator": "HP",
+      "dct:issued": "2025-08-18 14:32:33+01:00",
+      "dct:description": "Entité 1 Entité 1 Entité 2 Entité 2 Soit A(ro : E , ro : E ,..., ro : E ) une association",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "association",
+        "entité",
+        "attributs",
+        "nom",
+        "auteur"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 76,
+      "slides": "Vide",
+      "concepts": [
+        "validation schéma",
+        "règles validation",
+        "base données",
+        "entité association",
+        "occurrence entité"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:Chapitre_3_micro_8086_micp_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Microsoft PowerPoint - Chapitre 3_micro 8086_micp.pptx",
+      "dct:creator": "SOS041024",
+      "dct:issued": "2026-01-18 17:32:13+01:00",
+      "dct:description": " 16 bits de données (microprocesseur 16 bits) ; Mo ou 512 Kmots de 16 bits (bus de données sur 16 bits).",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "8086",
+        "microprocesseur",
+        "segment",
+        "bus",
+        "mémoire"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 27,
+      "slides": "Vide",
+      "concepts": [
+        "16 bits",
+        "bus adresses",
+        "poids faible",
+        "adresse physique",
+        "poids fort"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:EXA_2016_(1)_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Vide",
+      "dct:creator": "Vide",
+      "dct:issued": "Vide",
+      "dct:description": "Vide",
+      "dct:language": "Vide",
+      "dcat:keyword": [],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 7,
+      "slides": "Vide",
+      "concepts": []
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:GL#1-2_Intoduction_YJ_2026_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "GL1_Intoduction_YJ_2026",
+      "dct:creator": "Yassine Jamoussi",
+      "dct:issued": "2026-09-12 10:44:42+00:00",
+      "dct:description": "Introduction au génie logiciel Le Logiciel Introduction au génie logiciel Le Logiciel",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "logiciel",
+        "gl",
+        "génie",
+        "acoo",
+        "cours gl"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 34,
+      "slides": "Vide",
+      "concepts": [
+        "cours gl",
+        "gl acoo",
+        "génie logiciel",
+        "acoo ensi",
+        "chapitre section"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:micro_exa_24_25_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Vide",
+      "dct:creator": "Vide",
+      "dct:issued": "Vide",
+      "dct:description": "Vide",
+      "dct:language": "Vide",
+      "dcat:keyword": [],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 2,
+      "slides": "Vide",
+      "concepts": []
+    },
+    {
+      "@type": "dcat:Dataset",
       "@id": "urn:ressource:Module_Handbook-AdvancedBusinessIntelligence-15_(1)_pdf",
       "dct:format": "application/pdf",
       "dct:title": "Advanced Business intelligence",
@@ -18,9 +197,9 @@
       "dct:description": "This course refers to new technologies, applications and practices of Big\nand heterogeneous data integration, storage, multidimensional\nanalysis, and visualization to support business decision making in a\ndistributed environment.\nThus, the student will be able to propose concrete conceptual and\ntechnological architecture for the integration of big data in the\nprofessional environment as he will acquire many competencies such\nas:\n- Become able to evaluate the technologies that adapt BI\nconcept to new data challenges (datalake, real time\ndatawarehousing, ect)\n- Become able to plan the implementation of a Big data based\nBI architecture.",
       "dct:language": "French",
       "dcat:keyword": [
-        "nosql",
         "data",
         "business",
+        "nosql",
         "business intelligence",
         "intelligence"
       ],
@@ -51,7 +230,7 @@
         "business",
         "business intelligence",
         "intelligence",
-        "module"
+        "chapter"
       ],
       "resource_type": "Vide",
       "dcat:theme": "Vide",
@@ -126,6 +305,122 @@
     },
     {
       "@type": "dcat:Dataset",
+      "@id": "urn:ressource:ProgC-S5_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Programmation de Gestion",
+      "dct:creator": "***",
+      "dct:issued": "2017-10-22 08:47:19+01:00",
+      "dct:description": "printf (“Votre nom est %s”, nom); printf (“Votre nom est %s”, nom);",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "printf",
+        "int",
+        "nom",
+        "char",
+        "moyenne"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 38,
+      "slides": "Vide",
+      "concepts": [
+        "280 160",
+        "430 270",
+        "450 450",
+        "570 400",
+        "600 430"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:Systèmes-linéaires-continus_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Microsoft PowerPoint - cours_MI",
+      "dct:creator": "Vide",
+      "dct:issued": "2024-10-11 09:36:31+01:00",
+      "dct:description": "La réponse du système à une entrée quelconque x est la convolution de x avec la réponse Soit le système de réponse impulsionnelle h.",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "mmii__cchh33",
+        "système",
+        "convolution",
+        "signal",
+        "réponse"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 17,
+      "slides": "Vide",
+      "concepts": [
+        "réponse impulsionnelle",
+        "ccaarraaccttéérriissaattiioonn dd",
+        "dd uunn",
+        "réponse système",
+        "ssyyssttèèmmee llttii"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:TD_N°2_2025_2026_(1)_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Microsoft Word - TD NÂ°2_2025.docx",
+      "dct:creator": "dorra",
+      "dct:issued": "2026-04-15 21:23:44+01:00",
+      "dct:description": "(cid:2878)(cid:2998) 𝑒(cid:2879)(cid:3048)(cid:3118) Déterminer l’expression de la probabilité d’erreur par symboles en fonction de E",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "cid",
+        "transmission",
+        "signal",
+        "3116",
+        "cid 3116"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 3,
+      "slides": "Vide",
+      "concepts": [
+        "cid 3116",
+        "3116 cid",
+        "cid 2870",
+        "probabilité erreur",
+        "3047 cid"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:TD1_(2)_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Microsoft Word - TD1 GL 2023-2024(1).docx",
+      "dct:creator": "Vide",
+      "dct:issued": "2024-09-10 22:47:31+01:00",
+      "dct:description": "TD1 : Introduction au Génie Logiciel La spécification de ce que le logiciel doit faire est détenue par le client du logiciel",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "logiciel",
+        "développement",
+        "client",
+        "génie",
+        "génie logiciel"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 2,
+      "slides": "Vide",
+      "concepts": [
+        "génie logiciel",
+        "critères qualité",
+        "changement logiciels",
+        "chaque équipe",
+        "client logiciel"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
       "@id": "urn:ressource:test_module_handbook_docx",
       "dct:format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
       "dct:title": "Data Mining",
@@ -136,9 +431,9 @@
       "dcat:keyword": [
         "data mining",
         "mining",
-        "module",
         "data",
-        "classification"
+        "module",
+        "classification clustering"
       ],
       "resource_type": "Vide",
       "dcat:theme": "Vide",
@@ -163,11 +458,11 @@
       "dct:description": "Business Intelligence, OLAP, ETL and dashboards Understand data integration, multidimensional analysis and reporting.",
       "dct:language": "Vide",
       "dcat:keyword": [
+        "data",
         "analysis reporting",
         "dashboards",
         "dashboards learning",
-        "etl dashboards",
-        "integration multidimensional"
+        "etl dashboards"
       ],
       "slides": 2,
       "resource_type": "Vide",
