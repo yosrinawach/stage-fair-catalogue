@@ -1,0 +1,1 @@
+Travaux pratiques : manipuler un dataset, séparer train test et évaluer un modèle.

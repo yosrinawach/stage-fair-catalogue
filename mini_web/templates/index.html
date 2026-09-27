@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue FAIR</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- ═══════════ SIDEBAR : fichiers récents ═══════════ -->
+    <aside class="sidebar">
+        <h2> Récents</h2>
+        <div id="historique">
+            <p class="vide">Chargement...</p>
+        </div>
+    </aside>
+
+    <!-- ═══════════ CONTENU PRINCIPAL ═══════════ -->
+    <div class="container">
+        <h1>Catalogue FAIR</h1>
+        <p>Uploader un fichier pédagogique pour extraire et enrichir ses métadonnées.</p>
+
+        <form id="uploadForm">
+            <input type="file" id="fileInput" name="file" accept=".pdf,.docx,.txt,.pptx" required>
+            <button type="submit">Analyser le fichier</button>
+        </form>
+
+        <div id="loading" class="hidden">Traitement en cours...</div>
+
+        <div id="error" class="error hidden"></div>
+
+        <div id="result" class="result hidden">
+            <h2>Résultat complet du pipeline</h2>
+            <div id="source-info" class="source-info"></div>
+
+            <hr>
+
+            <h3>1. Métadonnées DCAT extraites</h3>
+
+            <div class="field">
+                <strong>Titre :</strong>
+                <span id="dcat-title"></span>
+            </div>
+
+            <div class="field">
+                <strong>Créateur :</strong>
+                <span id="dcat-creator"></span>
+            </div>
+
+            <div class="field">
+                <strong>Format :</strong>
+                <span id="dcat-format"></span>
+            </div>
+
+            <div class="field">
+                <strong>Date :</strong>
+                <span id="dcat-issued"></span>
+            </div>
+
+            <div class="field">
+                <strong>Description DCAT / NLP :</strong>
+                <p id="dcat-description"></p>
+            </div>
+
+            <div class="field">
+                <strong>Mots-clés NLP :</strong>
+                <p id="nlp-keywords"></p>
+            </div>
+
+            <div class="field">
+                <strong>Concepts NLP :</strong>
+                <p id="nlp-concepts"></p>
+            </div>
+
+            <hr>
+
+            <h3>2. Enrichissement LLM — Groq</h3>
+
+            <div id="groq-box">
+                <div class="field">
+                    <strong>Disponible :</strong>
+                    <span id="groq-available"></span>
+                </div>
+
+                <div class="field">
+                    <strong>Description Groq :</strong>
+                    <p id="groq-description"></p>
+                </div>
+
+                <div class="field">
+                    <strong>Mots-clés Groq :</strong>
+                    <p id="groq-keywords"></p>
+                </div>
+
+                <div class="field">
+                    <strong>Concepts Groq :</strong>
+                    <p id="groq-concepts"></p>
+                </div>
+
+                <div class="field">
+                    <strong>Erreur Groq :</strong>
+                    <p id="groq-error"></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>3. Enrichissement LLM — Ollama local</h3>
+
+            <div id="ollama-box">
+                <div class="field">
+                    <strong>Disponible :</strong>
+                    <span id="ollama-available"></span>
+                </div>
+
+                <div class="field">
+                    <strong>Description Ollama :</strong>
+                    <p id="ollama-description"></p>
+                </div>
+
+                <div class="field">
+                    <strong>Mots-clés Ollama :</strong>
+                    <p id="ollama-keywords"></p>
+                </div>
+
+                <div class="field">
+                    <strong>Concepts Ollama :</strong>
+                    <p id="ollama-concepts"></p>
+                </div>
+
+                <div class="field">
+                    <strong>Erreur Ollama :</strong>
+                    <p id="ollama-error"></p>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>4. Classification</h3>
+
+            <div class="field">
+                <strong>Classification Groq :</strong>
+                <span id="class-groq"></span>
+            </div>
+
+            <div class="field">
+                <strong>Classification Ollama :</strong>
+                <span id="class-ollama"></span>
+            </div>
+
+            <hr>
+
+            <h3>5. JSON complet retourné par le backend</h3>
+            <pre id="jsonOutput"></pre>
+        </div>
+
+        <hr>
+
+        <!-- ═══════════ ÉVALUATION DE LA CLASSIFICATION ═══════════ -->
+        <h3>Résultats et évaluation de la classification</h3>
+        <p>Cette section présente les résultats de la partie optionnelle du
+        sujet : classification supervisée (TF-IDF + Naive Bayes, TF-IDF + SVM)
+        et classification zero-shot par LLM (Groq, Ollama), évaluées par
+        accuracy, précision, rappel et F1-score.</p>
+
+        <div class="boutons-evaluation">
+            <button id="btnResultats"> Afficher les résultats</button>
+            <button id="btnExport"> Exporter en Excel</button>
+        </div>
+
+        <div id="evaluation" class="hidden">
+            <table id="table-synthese"></table>
+
+            <div class="graphiques">
+                <div>
+                    <h4>Accuracy</h4>
+                    <div id="chart-accuracy"></div>
+                </div>
+                <div>
+                    <h4>F1-score (macro)</h4>
+                    <div id="chart-f1"></div>
+                </div>
+            </div>
+
+            <details>
+                <summary>Détails par catégorie (précision / rappel / F1)</summary>
+                <table id="table-classes"></table>
+            </details>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const form = document.getElementById("uploadForm");
+const loading = document.getElementById("loading");
+const result = document.getElementById("result");
+const errorBox = document.getElementById("error");
+const historiqueBox = document.getElementById("historique");
+
+function listToText(value) {
+    if (!value) return "Vide";
+    if (Array.isArray(value)) return value.join(", ");
+    return value;
+}
+
+function setText(id, value) {
+    document.getElementById(id).textContent = value || "Vide";
+}
+
+function formatDate(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return iso;
+    const jj = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const min = String(d.getMinutes()).padStart(2, "0");
+    return jj + "/" + mm + " " + hh + ":" + min;
+}
+
+function formatDateComplete(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d)) return iso;
+    const jj = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const aa = d.getFullYear();
+    const hh = String(d.getHours()).padStart(2, "0");
+    const min = String(d.getMinutes()).padStart(2, "0");
+    return jj + "/" + mm + "/" + aa + " à " + hh + "h" + min;
+}
+
+// ══════════════════════════════════════════════════
+// AFFICHAGE D'UN RAPPORT (commun : upload ET historique)
+// ══════════════════════════════════════════════════
+function afficherRapport(data, source) {
+    const dcat = data.dcat || data.metadata || {};
+    const nlp = data.nlp || {};
+    const llm = data.llm || {};
+    const groq = llm.groq || {};
+    const ollama = llm.ollama || {};
+    const classification = data.classification || {};
+
+    // DCAT / NLP
+    setText("dcat-title", dcat["dct:title"]);
+    setText("dcat-creator", dcat["dct:creator"]);
+    setText("dcat-format", dcat["dct:format"]);
+    setText("dcat-issued", dcat["dct:issued"]);
+    setText("dcat-description", dcat["dct:description"]);
+
+    setText("nlp-keywords", listToText(nlp.keywords || dcat["dcat:keyword"]));
+    setText("nlp-concepts", listToText(nlp.concepts || dcat["concepts"]));
+
+    // Groq
+    setText("groq-available", groq.available === true ? "Oui" : "Non");
+    setText("groq-description", groq.description);
+    setText("groq-keywords", listToText(groq.keywords));
+    setText("groq-concepts", listToText(groq.concepts));
+    setText("groq-error", groq.error || "");
+
+    // Ollama
+    setText("ollama-available", ollama.available === true ? "Oui" : "Non");
+    setText("ollama-description", ollama.description);
+    setText("ollama-keywords", listToText(ollama.keywords));
+    setText("ollama-concepts", listToText(ollama.concepts));
+    setText("ollama-error", ollama.error || "");
+
+    // Classification
+    setText("class-groq", classification.groq?.document_type || "Vide");
+    setText("class-ollama", classification.ollama?.document_type || "Vide");
+
+    // JSON complet
+    document.getElementById("jsonOutput").textContent = JSON.stringify(data, null, 2);
+
+    // Source du rapport : affichée seulement pour les rapports
+    // de l'historique (rien pour une analyse fraîche)
+    const sourceInfo = document.getElementById("source-info");
+    sourceInfo.textContent = source || "";
+    sourceInfo.style.display = source ? "block" : "none";
+
+    result.classList.remove("hidden");
+}
+
+// ══════════════════════════════════════════════════
+// HISTORIQUE : liste des 10 derniers fichiers
+// ══════════════════════════════════════════════════
+async function chargerHistorique() {
+    try {
+        const response = await fetch("/historique");
+        const data = await response.json();
+
+        historiqueBox.innerHTML = "";
+
+        // Badge corpus : rend visible le « catalogue qui apprend »
+        const badge = document.createElement("div");
+        badge.className = "corpus-badge";
+        badge.textContent = " Corpus : " + (data.corpus_total || 0) + " documents";
+        historiqueBox.appendChild(badge);
+
+        if (!data.fichiers || data.fichiers.length === 0) {
+            historiqueBox.innerHTML +=
+                "<p class='vide'>Aucun fichier analysé pour l'instant.</p>";
+            return;
+        }
+
+        for (const fichier of data.fichiers) {
+            const item = document.createElement("div");
+            item.className = "item-historique";
+            item.dataset.nom = fichier.nom_fichier;
+            item.title = fichier.nom_fichier;   // nom complet au survol
+
+            const iconeUpdated = fichier.updated
+                ? " <span class='badge-updated' title='Fichier re-uploadé'></span>"
+                : "";
+
+            item.innerHTML =
+                "<div class='ligne-nom'>" +
+                    "<span><strong>" + fichier.nom_fichier + "</strong>" + iconeUpdated + "</span>" +
+                    "<button class='btn-supprimer' title='Supprimer du catalogue'>Supprimer</button>" +
+                "</div>" +
+                "<span class='infos'> " + (fichier.type || "?") +
+                " · " + formatDate(fichier.date_upload) + "</span>";
+
+            historiqueBox.appendChild(item);
+        }
+
+    } catch (err) {
+        historiqueBox.innerHTML =
+            "<p class='vide'>Historique indisponible.</p>";
+    }
+}
+
+// L'historique se charge à l'ouverture de la page
+chargerHistorique();
+
+// ══════════════════════════════════════════════════
+// CLIC dans la sidebar : suppression OU ouverture
+// ══════════════════════════════════════════════════
+historiqueBox.addEventListener("click", async function(e) {
+    // ══ 1) Bouton Supprimer ? (testé EN PREMIER) ══
+    const btnSupprimer = e.target.closest(".btn-supprimer");
+    if (btnSupprimer) {
+        const item = btnSupprimer.closest(".item-historique");
+        const nom = item.dataset.nom;
+
+        if (confirm("Supprimer « " + nom + " » du catalogue ?")) {
+            try {
+                const reponse = await fetch("/rapport/" + encodeURIComponent(nom),
+                                            { method: "DELETE" });
+                if (!reponse.ok) {
+                    const err = await reponse.json();
+                    throw new Error(err.erreur || "Échec de la suppression");
+                }
+            } catch (err) {
+                alert("Erreur : " + err.message);
+            }
+            chargerHistorique();   // rafraîchit la liste ET le compteur corpus
+        }
+        return;   // IMPORTANT : on n'ouvre pas le rapport ensuite
+    }
+
+    // ══ 2) Sinon : ouverture du rapport ══
+    const item = e.target.closest(".item-historique");
+    if (!item) return;
+
+    const nom = item.dataset.nom;
+    if (!nom) return;
+
+    // Surbrillance de l'élément sélectionné
+    document.querySelectorAll(".item-historique").forEach(el => el.classList.remove("actif"));
+    item.classList.add("actif");
+
+    loading.classList.remove("hidden");
+    result.classList.add("hidden");
+    errorBox.classList.add("hidden");
+
+    try {
+        const response = await fetch("/rapport/" + encodeURIComponent(nom));
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.erreur || "Erreur inconnue");
+        }
+
+        afficherRapport(
+            data.rapport,
+            "Rapport enregistré le " + formatDateComplete(data.date_upload)
+        );
+
+    } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.remove("hidden");
+    } finally {
+        loading.classList.add("hidden");
+    }
+});
+
+// ══════════════════════════════════════════════════
+// ÉVALUATION : résultats de la classification
+// ══════════════════════════════════════════════════
+const btnResultats = document.getElementById("btnResultats");
+const btnExport = document.getElementById("btnExport");
+const zoneEvaluation = document.getElementById("evaluation");
+
+btnResultats.addEventListener("click", async function() {
+    btnResultats.disabled = true;
+    btnResultats.textContent = "Chargement...";
+
+    try {
+        const response = await fetch("/resultats");
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.erreur || "Erreur inconnue");
+        }
+        afficherEvaluation(data);
+        zoneEvaluation.classList.remove("hidden");
+
+    } catch (err) {
+        alert("Erreur : " + err.message);
+    } finally {
+        btnResultats.disabled = false;
+        btnResultats.textContent = " Afficher les résultats";
+    }
+});
+
+// Téléchargement du fichier Excel de synthèse
+btnExport.addEventListener("click", function() {
+    window.location.href = "/export/excel";
+});
+
+function afficherEvaluation(data) {
+    // 1) Tableau de synthèse : les 4 méthodes (ML + LLM)
+    const lignes = [];
+    if (data.ml && data.ml.summary) lignes.push(...data.ml.summary);
+    if (data.llm && data.llm.summary) lignes.push(...data.llm.summary);
+
+    let html = "";
+    for (const ligne of lignes) {
+        html += "<tr>" + ligne.map(function(v, i) {
+            if (i === 0) return "<td><strong>" + v + "</strong></td>";
+            if (typeof v === "number") {
+                return "<td>" + (v * 100).toFixed(1) + " %</td>";
+            }
+            return "<td>" + v + "</td>";
+        }).join("") + "</tr>";
+    }
+    document.getElementById("table-synthese").innerHTML = html;
+
+    // 2) Graphiques en barres (CSS pur, sans librairie externe)
+    construireGraphique("chart-accuracy", lignes, 1);
+    construireGraphique("chart-f1", lignes, 4);
+
+    // 3) Détails par catégorie (classification_report du ML)
+    let htmlClasses = "";
+    if (data.ml && data.ml.classification_report) {
+        for (const ligne of data.ml.classification_report) {
+            htmlClasses += "<tr>" + ligne.map(function(v, i) {
+                if (i === 0 || i === 1) return "<td>" + v + "</td>";
+                if (typeof v === "number") {
+                    return "<td>" + (v <= 1 ? (v * 100).toFixed(0) + " %" : v) + "</td>";
+                }
+                return "<td>" + v + "</td>";
+            }).join("") + "</tr>";
+        }
+    }
+    document.getElementById("table-classes").innerHTML = htmlClasses;
+}
+
+function construireGraphique(idConteneur, lignes, colonne) {
+    let html = "";
+    for (const ligne of lignes.slice(1)) {   // on saute l'en-tête
+        const nom = ligne[0];
+        const valeur = ligne[colonne];
+        if (typeof valeur !== "number") continue;
+
+        const pct = Math.round(valeur * 100);
+        // Les méthodes LLM reçoivent une teinte différente
+        const classeBarre = (nom.indexOf("LLM") !== -1 ||
+                             nom.indexOf("zero-shot") !== -1)
+                            ? "barre-remplie llm" : "barre-remplie";
+
+        html += "<div class='barre-ligne'>" +
+                    "<span class='barre-nom'>" + nom + "</span>" +
+                    "<div class='barre-fond'>" +
+                        "<div class='" + classeBarre + "' style='width:" + pct + "%'></div>" +
+                    "</div>" +
+                    "<span class='barre-valeur'>" + pct + " %</span>" +
+                "</div>";
+    }
+    document.getElementById(idConteneur).innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════
+// UPLOAD : analyse d'un nouveau fichier
+// ══════════════════════════════════════════════════
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const fileInput = document.getElementById("fileInput");
+    const file = fileInput.files[0];
+
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    loading.classList.remove("hidden");
+    result.classList.add("hidden");
+    errorBox.classList.add("hidden");
+
+    try {
+        const response = await fetch("/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Erreur inconnue");
+        }
+
+        afficherRapport(data, "");
+
+        // Le fichier analysé apparaît tout de suite dans les Récents
+        chargerHistorique();
+
+    } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.classList.remove("hidden");
+    } finally {
+        loading.classList.add("hidden");
+    }
+});
+</script>
+
+</body>
+</html>

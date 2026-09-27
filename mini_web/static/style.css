@@ -1,0 +1,376 @@
+/* Mini interface Catalogue FAIR — feuille de style (v2 : sobre et neutre) */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Garde-fou : aucun défilement horizontal, uniquement vertical */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+body {
+    font-family: "Trebuchet MS", "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 15px;
+    background: #ebebeb;
+    color: #1f1f1f;
+    margin: 0;
+    padding: 18px;
+}
+
+/* ===== Layout : sidebar + contenu ===== */
+.layout {
+    display: flex;
+    gap: 18px;
+    max-width: 1500px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+/* ===== Sidebar : panneau plat, bordure fine, pas d'ombre ===== */
+.sidebar {
+    width: 340px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border: 1px solid #c8c8c8;
+    border-radius: 3px;
+    padding: 14px;
+    position: sticky;
+    top: 18px;
+}
+
+.sidebar h2 {
+    font-size: 0.95em;
+    margin: 0 0 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #333;
+    border-bottom: 2px solid #2e2e2e;
+    padding-bottom: 6px;
+}
+
+.corpus-badge {
+    background: #f2f2f2;
+    border: 1px solid #c8c8c8;
+    color: #333;
+    border-radius: 2px;
+    padding: 6px 8px;
+    font-size: 0.82em;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.item-historique {
+    padding: 8px 6px;
+    border-bottom: 1px dotted #c8c8c8;
+    cursor: pointer;
+}
+
+.item-historique:last-child {
+    border-bottom: none;
+}
+
+.item-historique:hover {
+    background: #f2f2f2;
+}
+
+.item-historique.actif {
+    background: #e4e4e4;
+}
+
+.item-historique .infos {
+    font-size: 0.8em;
+    color: #666;
+}
+
+.badge-updated {
+    font-size: 0.85em;
+}
+
+.vide {
+    font-style: italic;
+    color: #888;
+    font-size: 0.9em;
+}
+
+/* ===== Contenu principal : carte plate ===== */
+.container {
+    flex: 1;
+    min-width: 0;          /* autorise le conteneur à rétrécir */
+    background: #ffffff;
+    border: 1px solid #c8c8c8;
+    border-radius: 3px;
+    padding: 22px 26px;
+}
+
+h1 {
+    font-size: 1.35em;
+    margin: 0 0 4px 0;
+    color: #1f1f1f;
+}
+
+h3 {
+    margin: 14px 0 8px 0;
+    font-size: 1.02em;
+    color: #2e2e2e;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+form {
+    background: #f7f7f7;
+    border: 1px solid #d5d5d5;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #2e2e2e;
+    color: #fff;
+    border: 1px solid #1f1f1f;
+    padding: 8px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 0.95em;
+    font-family: inherit;
+}
+
+button:hover {
+    background: #1f1f1f;
+}
+
+/* Valeurs affichées en texte simple */
+.field {
+    margin: 5px 0;
+}
+
+.field p {
+    margin: 1px 0 10px 0;
+    color: #333;
+}
+
+.result {
+    margin-top: 18px;
+}
+
+.source-info {
+    font-style: italic;
+    color: #777;
+    font-size: 0.85em;
+    margin-bottom: 10px;
+}
+
+.error {
+    margin-top: 14px;
+    background: #fbeeee;
+    color: #8f1d12;
+    border: 1px solid #d9a5a0;
+    padding: 9px 11px;
+    border-radius: 2px;
+}
+
+#loading {
+    margin-top: 14px;
+    font-style: italic;
+    color: #555;
+}
+
+/* JSON : les lignes longues reviennent à la ligne (pas de scrollbar horizontale) */
+pre {
+    background: #1f1f1f;
+    color: #b8e2b8;
+    border: 1px solid #000;
+    padding: 13px;
+    border-radius: 2px;
+    white-space: pre-wrap;          /* lignes longues -> retour à la ligne */
+    overflow-wrap: break-word;      /* coupe aussi les mots très longs (URLs, identifiants) */
+    font-size: 0.82em;
+    font-family: Consolas, "Courier New", monospace;
+    max-height: 400px;
+    overflow-y: auto;               /* seul le défilement vertical reste */
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #d9d9d9;
+    margin: 16px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===== Ligne nom + bouton supprimer ===== */
+.ligne-nom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+/* Le nom du fichier se tronque avec "..." s'il est trop long */
+.ligne-nom > span:first-child {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.btn-supprimer {
+    flex-shrink: 0;    /* le bouton garde toujours sa taille */
+    white-space: nowrap;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.72em;
+    color: #a88;
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+.btn-supprimer:hover {
+    color: #8f1d12;
+    background: #fbeeee;
+}
+
+/* ===== Petits écrans : la sidebar passe au-dessus ===== */
+@media (max-width: 800px) {
+    .layout {
+        flex-direction: column;
+    }
+    .sidebar {
+        width: 100%;
+        position: static;
+    }
+}
+
+/* ===== Étape 5 : élément sélectionné + source du rapport ===== */
+.item-historique.actif {
+    background: #e3eefb;
+    border-color: #1a4f8b;
+}
+
+.source-info {
+    font-style: italic;
+    color: #777;
+    font-size: 0.88em;
+    margin-bottom: 12px;
+}
+
+/* ===== Quick wins : badge corpus + bouton supprimer ===== */
+.corpus-badge {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #1b5e20;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.85em;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* ===== Évaluation : boutons, tableaux et graphiques ===== */
+.boutons-evaluation {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0;
+    flex-wrap: wrap;  
+}
+
+#evaluation table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88em;
+    margin: 12px 0;
+    table-layout: auto;
+}
+
+#evaluation th,
+#evaluation td {
+    border: 1px solid #c8c8c8;
+    padding: 5px 8px;
+    text-align: left;
+    overflow-wrap: break-word;   
+    word-break: break-word;     
+}
+
+#evaluation tr:first-child td {
+    background: #f2f2f2;
+    font-weight: bold;
+}
+
+.graphiques {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.graphiques > div {
+    flex: 1;
+    min-width: 280px;
+}
+
+.graphiques h4 {
+    margin: 10px 0 8px 0;
+    font-size: 0.95em;
+    color: #2e2e2e;
+}
+
+.barre-ligne {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+}
+
+.barre-nom {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.8em;
+    color: #444;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.barre-fond {
+    flex: 2;
+    min-width: 0;
+    background: #eee;
+    border: 1px solid #ccc;
+    height: 16px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.barre-remplie {
+    height: 100%;
+    background: #2e2e2e;
+}
+
+/* Méthodes LLM : teinte différente dans les graphiques */
+.barre-remplie.llm {
+    background: #7a7a7a;
+}
+
+.barre-valeur {
+    width: 46px;
+    flex-shrink: 0;
+    font-size: 0.8em;
+    text-align: right;
+}
+
+details summary {
+    cursor: pointer;
+    margin: 12px 0;
+    color: #2e2e2e;
+    font-size: 0.92em;
+}

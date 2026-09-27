@@ -1,0 +1,1 @@
+TP MongoDB : créer une collection, insérer des documents JSON et exécuter des requêtes find.

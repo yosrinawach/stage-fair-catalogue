@@ -1,0 +1,2 @@
+Présentation : Principes FAIR
+Slide 1 : Findable. Slide 2 : Accessible. Slide 3 : Interoperable. Slide 4 : Reusable. Exemple : catalogue de ressources pédagogiques.

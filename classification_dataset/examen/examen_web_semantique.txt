@@ -1,0 +1,2 @@
+Examen : Web sémantique
+Questions : expliquer RDF, JSON-LD, URI et ontologie. Exercice : transformer des métadonnées simples en JSON-LD avec les vocabulaires DCAT et Dublin Core.

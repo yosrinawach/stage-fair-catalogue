@@ -1,0 +1,2 @@
+Travaux pratiques : TF-IDF
+Objectif : extraire les mots-clés d'un corpus. Travail demandé : nettoyer le texte, supprimer les stopwords, vectoriser avec TfidfVectorizer et comparer les scores obtenus pour plusieurs documents.

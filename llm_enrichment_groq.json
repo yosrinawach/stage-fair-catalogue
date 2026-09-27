@@ -1,0 +1,124 @@
+[
+  {
+    "@id": "urn:ressource:Module_Handbook-AdvancedBusinessIntelligence-15_(1)_pdf",
+    "dct:title": "Advanced Business intelligence",
+    "llm_model": "llama-3.1-8b-instant via Groq",
+    "llm_description": "Cette formation se concentre sur les nouvelles technologies et pratiques d'intégration, de stockage et d'analyse de données hétérogènes pour soutenir la prise de décision commerciale dans un environnement distribué.",
+    "llm_keywords": [
+      "BI",
+      "Big Data",
+      "Data Lake",
+      "NoSQL",
+      "Intelligence d'Affaires"
+    ],
+    "llm_concepts": [
+      "Intelligence d'Affaires",
+      "Données Massives",
+      "Data Lake",
+      "Stockage NoSQL",
+      "Analyse Multidimensionnelle"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Module_Handbook-BI-30H_(1)_pdf",
+    "dct:title": "Business intelligence",
+    "llm_model": "llama-3.1-8b-instant via Groq",
+    "llm_description": "Cette ressource pédagogique explore les technologies et les pratiques d'intégration de données hétérogènes pour soutenir la prise de décision commerciale.",
+    "llm_keywords": [
+      "intelligence",
+      "données",
+      "business",
+      "analyse"
+    ],
+    "llm_concepts": [
+      "intelligence d'affaires",
+      "intégration de données",
+      "stockage de données",
+      "analyse multidimensionnelle"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Module_Handbook-BI-IF-15_docx",
+    "dct:title": "Advanced Business intelligence",
+    "llm_model": "llama-3.1-8b-instant via Groq",
+    "llm_description": "Cette formation traite des technologies, applications et pratiques d'intégration, stockage, analyse multidimensionnelle et visualisation de données hétérogènes pour soutenir la prise de décision commerciale.",
+    "llm_keywords": [
+      "intelligence",
+      "affaires",
+      "données",
+      "analyse",
+      "visualisation"
+    ],
+    "llm_concepts": [
+      "intelligence d'affaires",
+      "intégration de données",
+      "analyse multidimensionnelle",
+      "prise de décision",
+      "gestion de données"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Module_Handbook-BI-IF-15_pdf",
+    "dct:title": "Advanced Business intelligence",
+    "llm_model": "llama-3.1-8b-instant via Groq",
+    "llm_description": "Cette formation présente les technologies, applications et pratiques d'intégration, de stockage et d'analyse de données multidimensionnelles pour soutenir la prise de décision commerciale.",
+    "llm_keywords": [
+      "intelligence",
+      "affaires",
+      "données",
+      "analyse",
+      "business"
+    ],
+    "llm_concepts": [
+      "intelligence d'affaires",
+      "intégration de données",
+      "analyse de données",
+      "prise de décision",
+      "architecture BI"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:test_module_handbook_docx",
+    "dct:title": "Data Mining",
+    "llm_model": "llama-3.1-8b-instant via Groq",
+    "llm_description": "Cette ressource présente les concepts de fouille de données, de classification, de regroupement et d'apprentissage automatique.",
+    "llm_keywords": [
+      "fouille de données",
+      "classification",
+      "regroupement",
+      "apprentissage automatique",
+      "mining"
+    ],
+    "llm_concepts": [
+      "fouille de données",
+      "classification et regroupement",
+      "apprentissage automatique",
+      "regroupement de données"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:test_presentation_bi_pptx",
+    "dct:title": "Introduction to Data Warehousing",
+    "llm_model": "llama-3.1-8b-instant via Groq",
+    "llm_description": "Comprendre l'intégration de données, l'analyse multidimensionnelle et la création de rapports dans le contexte de la business intelligence.",
+    "llm_keywords": [
+      "dashboards",
+      "reporting",
+      "data",
+      "warehousing",
+      "intelligence"
+    ],
+    "llm_concepts": [
+      "intelligence d'affaires",
+      "analyse multidimensionnelle",
+      "intégration de données",
+      "dashboards"
+    ],
+    "raw_response": ""
+  }
+]

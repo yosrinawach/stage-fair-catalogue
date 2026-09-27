@@ -1,0 +1,1 @@
+Ce cours explique l’architecture des systèmes d’information et l’intégration de données hétérogènes.

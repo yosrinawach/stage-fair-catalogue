@@ -1,0 +1,2 @@
+Cours : Data Mining
+Ce document explique les concepts de fouille de données, classification, clustering, apprentissage supervisé et non supervisé. Il introduit les étapes de préparation des données, entraînement des modèles et interprétation des résultats.

@@ -1,0 +1,2 @@
+Cours : Web sémantique
+Ce cours introduit RDF, JSON-LD, ontologies, vocabulaires contrôlés et interopérabilité. Il explique comment les métadonnées permettent de rendre les ressources plus compréhensibles par les machines.

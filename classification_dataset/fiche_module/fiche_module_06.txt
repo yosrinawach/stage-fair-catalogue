@@ -1,0 +1,1 @@
+Module : Machine Learning. Semestre S6. Prérequis : probabilités, Python, algèbre.

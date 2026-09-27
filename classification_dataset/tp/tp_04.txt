@@ -1,0 +1,1 @@
+Travail demandé : construire un fichier JSON-LD avec dct:title, dct:creator et dcat:keyword.

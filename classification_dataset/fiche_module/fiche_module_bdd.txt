@@ -1,0 +1,2 @@
+Fiche module : Bases de données
+Semestre : S3. Responsable : Département informatique. Langue : Français. Méthodes : cours intégré et TP SQL. Crédits : 4 ECTS. Prérequis : algorithmique et structures de données.

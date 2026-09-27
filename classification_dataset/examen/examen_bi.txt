@@ -1,0 +1,2 @@
+Examen final : Business Intelligence
+Durée : 2 heures. Questions : expliquer l'architecture d'un entrepôt de données, définir OLAP, comparer tableau de bord et reporting, proposer des indicateurs pour un système décisionnel.

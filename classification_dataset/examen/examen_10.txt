@@ -1,0 +1,1 @@
+Sujet : proposer un modèle JSON pour stocker des ressources pédagogiques.

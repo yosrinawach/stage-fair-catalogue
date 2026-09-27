@@ -1,0 +1,1 @@
+Ce support de cours présente les notions fondamentales de business intelligence, data warehouse et analyse décisionnelle.

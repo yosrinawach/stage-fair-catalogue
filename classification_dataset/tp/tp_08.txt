@@ -1,0 +1,1 @@
+Objectif du TP : créer un tableau de bord simple avec indicateurs et graphiques.

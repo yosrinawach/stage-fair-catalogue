@@ -1,0 +1,2 @@
+Travaux pratiques : Requêtes SQL
+Objectif : écrire des requêtes SELECT, JOIN, GROUP BY et ORDER BY. Travail demandé : créer les tables, insérer les données, exécuter les requêtes et rendre un compte rendu avec captures d'écran.

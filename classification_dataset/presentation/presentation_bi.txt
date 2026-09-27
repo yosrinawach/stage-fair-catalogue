@@ -1,0 +1,2 @@
+Présentation : Business Intelligence
+Diapositive 1 : objectifs de la BI. Diapositive 2 : architecture décisionnelle. Diapositive 3 : OLAP et tableaux de bord. Diapositive 4 : exemples d'indicateurs.

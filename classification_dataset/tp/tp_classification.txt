@@ -1,0 +1,2 @@
+Travaux pratiques : Classification de documents
+Objectif : entraîner un classifieur supervisé. Les étudiants doivent préparer un corpus annoté, appliquer TF-IDF, entraîner Naïve Bayes puis SVM, et comparer les métriques de performance.

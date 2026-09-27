@@ -1,0 +1,2 @@
+Présentation : NLP pour métadonnées
+Diapositive : tokenisation, stopwords, TF-IDF, extraction de mots-clés, résumé automatique et identification de concepts importants.

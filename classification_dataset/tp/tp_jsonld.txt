@@ -1,0 +1,2 @@
+Travaux pratiques : JSON-LD
+Objectif : construire une fiche de métadonnées au format JSON-LD. Les étudiants doivent définir un @context, utiliser dct:title, dct:creator, dcat:keyword et valider la structure produite.

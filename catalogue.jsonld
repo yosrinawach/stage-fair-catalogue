@@ -1,0 +1,186 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#"
+  },
+  "@type": "dcat:Catalog",
+  "@id": "urn:catalogue:ressources-pedagogiques",
+  "dct:title": "Catalogue FAIR de ressources pédagogiques",
+  "dct:description": "Catalogue généré automatiquement à partir de ressources pédagogiques.",
+  "dcat:dataset": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:Module_Handbook-AdvancedBusinessIntelligence-15_(1)_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Advanced Business intelligence",
+      "dct:creator": "Manel BenSassi",
+      "dct:issued": "2026-06-26 19:12:05+01:00",
+      "dct:description": "This course refers to new technologies, applications and practices of Big\nand heterogeneous data integration, storage, multidimensional\nanalysis, and visualization to support business decision making in a\ndistributed environment.\nThus, the student will be able to propose concrete conceptual and\ntechnological architecture for the integration of big data in the\nprofessional environment as he will acquire many competencies such\nas:\n- Become able to evaluate the technologies that adapt BI\nconcept to new data challenges (datalake, real time\ndatawarehousing, ect)\n- Become able to plan the implementation of a Big data based\nBI architecture.",
+      "dct:language": "French",
+      "dcat:keyword": [
+        "nosql",
+        "data",
+        "business",
+        "business intelligence",
+        "intelligence"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 2,
+      "slides": "Vide",
+      "concepts": [
+        "business intelligence",
+        "big data",
+        "data lake",
+        "database chapter",
+        "nosql database"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:Module_Handbook-BI-30H_(1)_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Business intelligence",
+      "dct:creator": "Manel BenSassi",
+      "dct:issued": "2026-06-26 19:11:39+01:00",
+      "dct:description": "This course refers to technologies, applications and practices of\nheterogeneous data integration, storage, multidimensional analysis,\nand visualization to support business decision making.\nThus, the student will be able to propose concrete conceptual and\ntechnologicall architecture for the integration od heterogenous data\nin the professional environment as he will acquire many competencies\nsuch as:\n- Become able to evaluate the technologies that make up BI\n(data Warehousing, OLAP)\n- Become able to plan the implementation of a BI architecture.",
+      "dct:language": "French",
+      "dcat:keyword": [
+        "data",
+        "business",
+        "business intelligence",
+        "intelligence",
+        "module"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 2,
+      "slides": "Vide",
+      "concepts": [
+        "business intelligence",
+        "data warehousing",
+        "data integration",
+        "tableau bord",
+        "warehousing data"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:Module_Handbook-BI-IF-15_docx",
+      "dct:format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "dct:title": "Advanced Business intelligence",
+      "dct:creator": "Manel BenSassi",
+      "dct:issued": "2022-10-11 15:34:00+00:00",
+      "dct:description": "This course refers to technologies, applications and practices of heterogeneous data integration, storage, multidimensional analysis, and visualization to support business decision making. Thus, the student will be able to propose concrete conceptual and technological architecture for the integration od heterogenous data in the professional environment as he will acquire many competencies such as: Become able to evaluate the technologies that make up BI (data Warehousing, OLAP)  Become able to plan the implementation of a BI architecture.",
+      "dct:language": "French",
+      "dcat:keyword": [
+        "data",
+        "business",
+        "business intelligence",
+        "intelligence",
+        "module"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": "Vide",
+      "slides": "Vide",
+      "concepts": [
+        "business intelligence",
+        "data integration",
+        "advanced business",
+        "tableau bord",
+        "alain fernandez"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:Module_Handbook-BI-IF-15_pdf",
+      "dct:format": "application/pdf",
+      "dct:title": "Advanced Business intelligence",
+      "dct:creator": "Manel BenSassi",
+      "dct:issued": "2026-06-26 19:12:21+01:00",
+      "dct:description": "This course refers to technologies, applications and practices of\nheterogeneous data integration, storage, multidimensional analysis,\nand visualization to support business decision making.\nThus, the student will be able to propose concrete conceptual and\ntechnological architecture for the integration od heterogenous data in\nthe professional environment as he will acquire many competencies\nsuch as:\n- Become able to evaluate the technologies that make up BI\n(data Warehousing, OLAP)\n- Become able to plan the implementation of a BI architecture.",
+      "dct:language": "French",
+      "dcat:keyword": [
+        "data",
+        "business",
+        "business intelligence",
+        "intelligence",
+        "module"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": 2,
+      "slides": "Vide",
+      "concepts": [
+        "business intelligence",
+        "data integration",
+        "advanced business",
+        "tableau bord",
+        "alain fernandez"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:test_module_handbook_docx",
+      "dct:format": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "dct:title": "Data Mining",
+      "dct:creator": "Yosri Nawach",
+      "dct:issued": "2013-12-23 23:15:00+00:00",
+      "dct:description": "This module introduces data mining, classification, clustering and machine learning concepts.",
+      "dct:language": "French",
+      "dcat:keyword": [
+        "data mining",
+        "mining",
+        "module",
+        "data",
+        "classification"
+      ],
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": "Vide",
+      "slides": "Vide",
+      "concepts": [
+        "data mining",
+        "classification clustering",
+        "clustering machine",
+        "concepts module",
+        "designation data"
+      ]
+    },
+    {
+      "@type": "dcat:Dataset",
+      "@id": "urn:ressource:test_presentation_bi_pptx",
+      "dct:format": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "dct:title": "Introduction to Data Warehousing",
+      "dct:creator": "Yosri Nawach",
+      "dct:issued": "2013-01-27 09:14:16",
+      "dct:description": "Business Intelligence, OLAP, ETL and dashboards Understand data integration, multidimensional analysis and reporting.",
+      "dct:language": "Vide",
+      "dcat:keyword": [
+        "analysis reporting",
+        "dashboards",
+        "dashboards learning",
+        "etl dashboards",
+        "integration multidimensional"
+      ],
+      "slides": 2,
+      "resource_type": "Vide",
+      "dcat:theme": "Vide",
+      "dct:license": "Vide",
+      "pages": "Vide",
+      "concepts": [
+        "analysis reporting",
+        "dashboards learning",
+        "etl dashboards",
+        "integration multidimensional",
+        "intelligence olap"
+      ]
+    }
+  ]
+}

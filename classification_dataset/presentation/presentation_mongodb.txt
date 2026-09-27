@@ -1,0 +1,2 @@
+Présentation : MongoDB
+Slide 1 : bases orientées document. Slide 2 : collections et documents. Slide 3 : requêtes find. Slide 4 : exemples de stockage JSON-LD.

@@ -1,0 +1,2 @@
+Examen : NoSQL
+Questions : comparer bases relationnelles et bases orientées document, expliquer MongoDB, proposer un modèle JSON pour un catalogue de ressources pédagogiques.

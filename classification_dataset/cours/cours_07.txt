@@ -1,0 +1,1 @@
+Le document présente les bases NoSQL, les collections MongoDB, les documents JSON et l’indexation.

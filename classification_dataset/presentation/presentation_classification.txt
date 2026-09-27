@@ -1,0 +1,2 @@
+Présentation : Classification de documents
+Slides : corpus annoté, vectorisation TF-IDF, Naïve Bayes, SVM, métriques accuracy, précision, rappel et F1-score.

@@ -1,0 +1,1 @@
+TP Data Mining : appliquer clustering et classification sur un jeu de données.

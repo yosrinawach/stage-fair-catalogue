@@ -1,0 +1,2 @@
+Cours : Machine Learning
+Ce document présente les principes de l'apprentissage automatique, la séparation train/test, les métriques accuracy, précision, rappel et F1-score. Il introduit les algorithmes Naïve Bayes, SVM et arbres de décision.

@@ -1,0 +1,2 @@
+Travaux pratiques : MongoDB
+Objectif : manipuler une base orientée document. Les étudiants doivent créer une collection, insérer des documents JSON, effectuer des requêtes find, filtrer par champ et tester des mises à jour.

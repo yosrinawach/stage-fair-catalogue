@@ -1,0 +1,134 @@
+[
+  {
+    "@id": "urn:ressource:Module_Handbook-AdvancedBusinessIntelligence-15_(1)_pdf",
+    "dct:title": "Advanced Business intelligence",
+    "llm_model": "qwen2.5:1.5b via Ollama local",
+    "llm_description": "Ce cours aborde les nouvelles technologies, applications et pratiques de la fusion et de l'analyse multidimensionnelle de données hétérogènes pour soutenir la prise de décision budgétaire dans un environnement distribué.",
+    "llm_keywords": [
+      "nosql",
+      "data",
+      "business",
+      "business intelligence",
+      "intelligence"
+    ],
+    "llm_concepts": [
+      "business intelligence",
+      "big data",
+      "data lake",
+      "database chapter",
+      "nosql database"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Module_Handbook-BI-30H_(1)_pdf",
+    "dct:title": "Business intelligence",
+    "llm_model": "qwen2.5:1.5b via Ollama local",
+    "llm_description": "Ce cours aborde les technologies, applications et pratiques de la gestion de données hétérogènes, de la stockage et de l'analyse multidimensionnelle pour soutenir la prise de décision budgétaire.",
+    "llm_keywords": [
+      "BI",
+      "data integration",
+      "data storage",
+      "multidimensional analysis",
+      "business intelligence",
+      "business decision making"
+    ],
+    "llm_concepts": [
+      "BI",
+      "data integration",
+      "data storage",
+      "multidimensional analysis",
+      "business intelligence",
+      "business decision making"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Module_Handbook-BI-IF-15_docx",
+    "dct:title": "Advanced Business intelligence",
+    "llm_model": "qwen2.5:1.5b via Ollama local",
+    "llm_description": "Ce cours aborde les technologies, applications et pratiques de la fusion de données hétérogènes, de la stockage et de l'analyse multidimensionnelle pour soutenir la prise de décision budgétaire. Les étudiants apprendront à proposer des architectures conceptuelles et techniques pour la fusion de données hétérogènes dans le cadre professionnel, ainsi qu'à acquérir de nombreuses compétences telles que la capacité à évaluer les technologies qui composent la business intelligence (stockage de données, OLAP) et à planifier l'implémentation d'une architecture BI.",
+    "llm_keywords": [
+      "business intelligence",
+      "data integration",
+      "advanced business",
+      "tableau bord",
+      "alain fernandez"
+    ],
+    "llm_concepts": [
+      "business intelligence",
+      "data integration",
+      "advanced business",
+      "tableau bord",
+      "alain fernandez"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Module_Handbook-BI-IF-15_pdf",
+    "dct:title": "Advanced Business intelligence",
+    "llm_model": "qwen2.5:1.5b via Ollama local",
+    "llm_description": "Ce cours aborde les technologies, applications et pratiques de la gestion de données hétérogènes, de la stockage et de l'analyse multidimensionnelle pour soutenir la prise de décision budgétaire.",
+    "llm_keywords": [
+      "BI",
+      "data integration",
+      "business intelligence",
+      "multidimensional analysis",
+      "Tableau de bord",
+      "Alain Fernandez"
+    ],
+    "llm_concepts": [
+      "BI",
+      "data integration",
+      "multidimensional analysis",
+      "Tableau de bord",
+      "Alain Fernandez"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:test_module_handbook_docx",
+    "dct:title": "Data Mining",
+    "llm_model": "qwen2.5:1.5b via Ollama local",
+    "llm_description": "Ce module introduit les concepts de data mining, classification, clustering et machine learning.",
+    "llm_keywords": [
+      "data mining",
+      "classification",
+      "clustering",
+      "machine learning",
+      "module"
+    ],
+    "llm_concepts": [
+      "data mining",
+      "classification",
+      "clustering",
+      "machine learning",
+      "module"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:test_presentation_bi_pptx",
+    "dct:title": "Introduction to Data Warehousing",
+    "llm_model": "qwen2.5:1.5b via Ollama local",
+    "llm_description": "Introduction à la gestion des données dans les bases de données multidimensionnelles",
+    "llm_keywords": [
+      "introduction",
+      "data warehousing",
+      "business intelligence",
+      "OLAP",
+      "ETL",
+      "dashboards",
+      "multidimensional analysis",
+      "reporting"
+    ],
+    "llm_concepts": [
+      "data integration",
+      "multidimensional analysis",
+      "reporting",
+      "ETL",
+      "dashboards"
+    ],
+    "raw_response": ""
+  }
+]

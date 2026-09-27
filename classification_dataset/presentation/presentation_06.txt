@@ -1,0 +1,1 @@
+Slides Data Warehousing : ETL, OLAP, dashboards, reporting et analyse multidimensionnelle.

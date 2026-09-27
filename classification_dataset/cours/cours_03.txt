@@ -1,0 +1,1 @@
+Ce document pédagogique explique les bases de données relationnelles, SQL, jointures et normalisation.

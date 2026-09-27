@@ -1,0 +1,2 @@
+Examen : Machine Learning
+Questions : définir overfitting, expliquer train/test split, calculer précision et rappel, comparer Naïve Bayes et SVM, interpréter une matrice de confusion.

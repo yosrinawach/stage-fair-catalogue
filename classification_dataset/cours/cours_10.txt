@@ -1,0 +1,1 @@
+Ce document de cours explique les métriques accuracy, précision, rappel et F1-score.

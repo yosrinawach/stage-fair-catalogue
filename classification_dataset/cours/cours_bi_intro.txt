@@ -1,0 +1,2 @@
+Cours : Introduction à la Business Intelligence
+Ce support présente les notions de décision, entrepôt de données, OLAP, indicateurs et tableaux de bord. Les étudiants découvrent les architectures BI, l'intégration des données et les principes d'analyse multidimensionnelle.

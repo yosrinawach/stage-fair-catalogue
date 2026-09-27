@@ -1,0 +1,1 @@
+Examen final : expliquer l’architecture d’un entrepôt de données et le rôle d’OLAP.

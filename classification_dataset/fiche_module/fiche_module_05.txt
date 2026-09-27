@@ -1,0 +1,1 @@
+Fiche module : NoSQL. Responsable enseignant BD. Objectifs : documents JSON, indexation, MongoDB.

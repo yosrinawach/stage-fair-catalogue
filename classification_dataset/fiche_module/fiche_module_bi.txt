@@ -1,0 +1,2 @@
+Fiche module : Business Intelligence
+Semestre : S5. Responsable : Manel BenSassi. Langue : Français. Méthodes pédagogiques : cours et travaux pratiques. Crédits : 2 ECTS. Objectifs : comprendre l'intégration de données et l'analyse multidimensionnelle.

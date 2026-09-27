@@ -1,0 +1,1 @@
+Ce cours détaille les principes du web sémantique, RDF, JSON-LD, ontologies et vocabulaires contrôlés.

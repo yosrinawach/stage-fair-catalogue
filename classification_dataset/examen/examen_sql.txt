@@ -1,0 +1,2 @@
+Examen : Bases de données
+Durée : 1h30. Exercice 1 : modèle relationnel. Exercice 2 : requêtes SQL avec jointures. Exercice 3 : normalisation et contraintes d'intégrité.

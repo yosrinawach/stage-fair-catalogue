@@ -1,0 +1,1 @@
+Fiche module : NLP pour métadonnées. Objectifs : TF-IDF, résumé, extraction de concepts.

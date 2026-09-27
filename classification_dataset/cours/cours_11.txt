@@ -1,0 +1,1 @@
+Le support introduit les pipelines de données, l’extraction de métadonnées et les catalogues FAIR.

@@ -1,0 +1,2 @@
+Fiche module : Data Mining
+Semestre : S6. Responsable : Enseignant Data. Langue : Français. Méthodes pédagogiques : cours, TP et projet. Crédits : 3 ECTS. Objectifs : classification, clustering et apprentissage automatique.

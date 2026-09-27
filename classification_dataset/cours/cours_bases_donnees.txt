@@ -1,0 +1,2 @@
+Cours : Bases de données
+Ce support décrit le modèle relationnel, les tables, les clés primaires, les requêtes SQL et la normalisation. Il présente également l'objectif des systèmes de gestion de bases de données dans les applications informatiques.

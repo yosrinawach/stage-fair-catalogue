@@ -1,0 +1,2 @@
+Fiche module : Web sémantique
+Semestre : S5. Responsable : Enseignant Web. Langue : Français. Méthodes : cours et mini-projet. Crédits : 2 ECTS. Objectifs : RDF, JSON-LD, ontologies et catalogues DCAT.

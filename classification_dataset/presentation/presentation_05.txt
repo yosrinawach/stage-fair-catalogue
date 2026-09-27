@@ -1,0 +1,1 @@
+Présentation classification : corpus annoté, vectorisation TF-IDF, Naive Bayes et SVM.

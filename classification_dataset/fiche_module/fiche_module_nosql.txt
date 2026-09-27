@@ -1,0 +1,2 @@
+Fiche module : Bases NoSQL
+Semestre : S5. Responsable : Enseignant BD. Langue : Français. Méthodes : cours et TP MongoDB. Crédits : 2 ECTS. Objectifs : documents JSON, requêtes et indexation.

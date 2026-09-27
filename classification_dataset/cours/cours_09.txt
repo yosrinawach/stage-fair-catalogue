@@ -1,0 +1,1 @@
+Le cours présente les méthodes de traitement de texte, tokenisation, stopwords et TF-IDF.

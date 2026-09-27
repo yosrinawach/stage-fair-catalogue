@@ -1,0 +1,1 @@
+Travail demandé : extraire les métadonnées de plusieurs fichiers PDF et DOCX.

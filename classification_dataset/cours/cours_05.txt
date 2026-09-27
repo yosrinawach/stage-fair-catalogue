@@ -1,0 +1,1 @@
+Le support présente les concepts de data mining, clustering, classification et préparation des données.

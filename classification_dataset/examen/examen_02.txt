@@ -1,0 +1,1 @@
+Durée deux heures. Questions sur SQL, jointures, normalisation et contraintes d’intégrité.
