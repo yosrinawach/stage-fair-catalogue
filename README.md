@@ -2,9 +2,11 @@
 
 ## 1. Objectif du projet
 
-Ce projet est réalisé dans le cadre d’un stage de 1ère année à l’ENSI.
+Ce projet est réalisé dans le cadre d'un stage d'été de 1ère année au
+laboratoire RIADI (ENSI, Université de la Manouba).
 
-L’objectif est de développer un prototype Python capable de générer automatiquement un catalogue FAIR de ressources pédagogiques.
+L'objectif est de développer un prototype Python capable de générer
+automatiquement un catalogue FAIR de ressources pédagogiques.
 
 Le système permet de :
 
@@ -12,9 +14,11 @@ Le système permet de :
 - structurer les métadonnées selon le standard DCAT ;
 - générer un catalogue au format JSON-LD ;
 - enrichir les ressources avec des techniques NLP ;
-- enrichir les ressources avec un modèle LLM ;
+- enrichir les ressources avec deux modèles LLM (distant et local) ;
 - stocker les ressources dans MongoDB Atlas ;
-- comparer les résultats NLP et LLM.
+- classer automatiquement les documents (supervisé et zero-shot) ;
+- comparer les résultats NLP et LLM ;
+- démontrer le pipeline via une interface web.
 
 ---
 
@@ -29,7 +33,8 @@ TXT
 PPTX
 ```
 
-Les formats multimédias comme images, vidéos et audios ne sont pas intégrés dans cette version. Ils sont considérés comme perspectives futures.
+Les formats multimédias comme images, vidéos et audios ne sont pas intégrés
+dans cette version. Ils sont considérés comme perspectives futures.
 
 ---
 
@@ -37,35 +42,36 @@ Les formats multimédias comme images, vidéos et audios ne sont pas intégrés 
 
 ```text
 Ressources pédagogiques
-        │
-        ▼
+        |
+        v
 Dossier data/
-        │
-        ▼
-Extraction selon le format
-(PDF, DOCX, TXT, PPTX)
-        │
-        ▼
+        |
+        v
+Extraction selon le format (PDF, DOCX, TXT, PPTX)
+        |
+        v
 Métadonnées + texte brut
-        │
-        ▼
+        |
+        v
 Mapping vers DCAT
-        │
-        ▼
-Enrichissement NLP
-(mots-clés, description, concepts)
-        │
-        ▼
+        |
+        v
+Enrichissement NLP (mots-clés, concepts, description)
+        |
+        v
 Catalogue JSON-LD
-        │
-        ▼
+        |
+        v
 MongoDB Atlas
-        │
-        ▼
-Enrichissement LLM
-        │
-        ▼
-Comparaison NLP vs LLM
+        |
+        v
+Enrichissement LLM (Groq distant + Ollama local)
+        |
+        v
+Classification (supervisée + zero-shot)
+        |
+        v
+Évaluation et comparaison
 ```
 
 ---
@@ -74,32 +80,36 @@ Comparaison NLP vs LLM
 
 ```text
 stage-fair-catalogue/
-│
-├── data/
-│   ├── fichiers PDF
-│   ├── fichiers DOCX
-│   ├── fichiers TXT
-│   └── fichiers PPTX
-│
-├── experiments/
-│   ├── anciens tests et scripts d’apprentissage
-│
-├── 01_catalogue.py
-├── 02_mongo_insert.py
-├── 03_mongo_queries.py
-├── 04_llm_enrichment.py
-├── 05_evaluation_metadata.py
-├── 06_comparaison_nlp_llm.py
-│
-├── catalogue.jsonld
-├── llm_enrichment_groq.json
-├── evaluation_metadata.xlsx
-├── comparaison_nlp_llm.xlsx
-│
-├── requirements.txt
-├── README.md
-├── .gitignore
-└── .env
+|
+|-- data/                    corpus de documents pédagogiques (cours, TD,
+|                            examens, fiches de module, présentations)
+|-- classification_dataset/  corpus annoté : textes répartis en 5 catégories
+|                            + labels.csv (vérité terrain)
+|-- mini_web/                interface de démonstration (Flask)
+|
+|-- 01_catalogue.py                  extraction, mapping DCAT, JSON-LD
+|-- 02_mongo_insert.py               insertion du catalogue dans MongoDB
+|-- 03_mongo_queries.py              requêtes de test
+|-- 04_llm_enrichment.py             enrichissement LLM via l'API Groq
+|-- 05_evaluation_metadata.py        complétude des métadonnées
+|-- 06_comparaison_nlp_llm.py        comparaison NLP / Groq / Ollama
+|-- 07_corpus_annote.py              génération du corpus annoté
+|-- 08_llm_local_ollama.py           enrichissement LLM local (Ollama)
+|-- 09_classification_documents.py   classification supervisée (NB, SVM)
+|-- 10_classification_llm.py         classification zero-shot par LLM
+|
+|-- catalogue.jsonld                   catalogue généré
+|-- llm_enrichment_groq.json          enrichissements Groq
+|-- llm_enrichment_ollama.json        enrichissements Ollama
+|-- classification_results.xlsx       résultats classification supervisée
+|-- classification_llm_results.xlsx   résultats classification zero-shot
+|-- comparaison_nlp_groq_ollama.xlsx  comparaison des enrichissements
+|-- corpus_annote_final.xlsx          corpus annoté
+|
+|-- requirements.txt
+|-- README.md
+|-- .gitignore
+`-- .env                           (à créer, jamais versionné)
 ```
 
 ---
@@ -122,8 +132,6 @@ Il :
 - génère une description synthétique si nécessaire ;
 - produit le fichier `catalogue.jsonld`.
 
-Commande :
-
 ```powershell
 python 01_catalogue.py
 ```
@@ -132,22 +140,9 @@ python 01_catalogue.py
 
 ### `02_mongo_insert.py`
 
-Insère les ressources du catalogue dans MongoDB Atlas.
-
-Il lit :
-
-```text
-catalogue.jsonld
-```
-
-et insère chaque ressource dans :
-
-```text
-Database : fair_catalogue
-Collection : resources
-```
-
-Commande :
+Insère les ressources du catalogue dans MongoDB Atlas
+(base `fair_catalogue`, collection `resources`). Chaque ressource est
+insérée ou mise à jour (upsert), sans doublons.
 
 ```powershell
 python 02_mongo_insert.py
@@ -157,16 +152,8 @@ python 02_mongo_insert.py
 
 ### `03_mongo_queries.py`
 
-Teste les requêtes MongoDB.
-
-Il permet de rechercher les ressources :
-
-- par auteur ;
-- par format ;
-- par mot-clé ;
-- par concepts.
-
-Commande :
+Teste les requêtes MongoDB : recherche des ressources par auteur,
+par format, par mot-clé ou par concepts.
 
 ```powershell
 python 03_mongo_queries.py
@@ -176,25 +163,10 @@ python 03_mongo_queries.py
 
 ### `04_llm_enrichment.py`
 
-Utilise l’API Groq avec le modèle :
+Utilise l'API Groq (modèle openai/gpt-oss-20b) pour générer une
+description, des mots-clés et des concepts.
 
-```text
-openai/gpt-oss-20b
-```
-
-Il génère :
-
-- une description LLM ;
-- des mots-clés LLM ;
-- des concepts LLM.
-
-Sortie :
-
-```text
-llm_enrichment_groq.json
-```
-
-Commande :
+Sortie : `llm_enrichment_groq.json`
 
 ```powershell
 python 04_llm_enrichment.py
@@ -204,15 +176,10 @@ python 04_llm_enrichment.py
 
 ### `05_evaluation_metadata.py`
 
-Génère un fichier Excel d’évaluation des métadonnées.
+Évalue la complétude des métadonnées (taux de champs remplis avant
+et après enrichissement).
 
-Sortie :
-
-```text
-evaluation_metadata.xlsx
-```
-
-Commande :
+Sortie : `evaluation_metadata.xlsx`
 
 ```powershell
 python 05_evaluation_metadata.py
@@ -222,22 +189,9 @@ python 05_evaluation_metadata.py
 
 ### `06_comparaison_nlp_llm.py`
 
-Compare les résultats NLP classiques et LLM.
+Compare les enrichissements NLP, Groq et Ollama sur les mêmes documents.
 
-Il lit :
-
-```text
-catalogue.jsonld
-llm_enrichment_groq.json
-```
-
-et produit :
-
-```text
-comparaison_nlp_llm.xlsx
-```
-
-Commande :
+Sortie : `comparaison_nlp_groq_ollama.xlsx`
 
 ```powershell
 python 06_comparaison_nlp_llm.py
@@ -245,9 +199,62 @@ python 06_comparaison_nlp_llm.py
 
 ---
 
+### `07_corpus_annote.py`
+
+Génère le corpus annoté à partir du catalogue : chaque ressource est
+associée à sa catégorie (cours, tp, examen, fiche_module, presentation).
+
+Sortie : `corpus_annote_final.xlsx`
+
+```powershell
+python 07_corpus_annote.py
+```
+
+---
+
+### `08_llm_local_ollama.py`
+
+Enrichissement via le modèle local Ollama (qwen2.5:1.5b), sans dépendre
+d'un service cloud.
+
+Sortie : `llm_enrichment_ollama.json`
+
+```powershell
+python 08_llm_local_ollama.py
+```
+
+---
+
+### `09_classification_documents.py`
+
+Classification supervisée : TF-IDF + Naive Bayes et TF-IDF + SVM,
+sur un corpus séparé en jeu d'entraînement (36 documents) et jeu de
+test (24 documents).
+
+Sortie : `classification_results.xlsx`
+
+```powershell
+python 09_classification_documents.py
+```
+
+---
+
+### `10_classification_llm.py`
+
+Classification zero-shot par les modèles LLM (Groq et Ollama), sans
+aucune phase d'entraînement.
+
+Sortie : `classification_llm_results.xlsx`
+
+```powershell
+python 10_classification_llm.py
+```
+
+---
+
 ## 6. Installation
 
-### 6.1 Créer / activer l’environnement virtuel
+### 6.1 Créer / activer l'environnement virtuel
 
 Sous Windows :
 
@@ -264,30 +271,22 @@ pip install -r requirements.txt
 
 ---
 
-## 7. Variables d’environnement
+## 7. Variables d'environnement
 
-Le projet utilise un fichier `.env` pour stocker les informations sensibles.
-
-Exemple :
+Le projet utilise un fichier `.env` pour stocker les informations sensibles :
 
 ```env
-MONGO_URI=...
-GROQ_API_KEY=...
+MONGO_URI=<chaine de connexion MongoDB Atlas>
+GROQ_API_KEY=<cle API Groq>
+GROQ_MODEL=openai/gpt-oss-20b
 ```
 
-Le fichier `.env` ne doit jamais être envoyé sur GitHub.
-
-Il doit être présent dans `.gitignore` :
-
-```text
-.env
-```
+Le fichier `.env` ne doit jamais être envoyé sur GitHub (il est présent
+dans le `.gitignore`).
 
 ---
 
-## 8. Ordre d’exécution
-
-L’ordre recommandé est :
+## 8. Ordre d'exécution
 
 ```powershell
 python 01_catalogue.py
@@ -296,103 +295,66 @@ python 03_mongo_queries.py
 python 04_llm_enrichment.py
 python 05_evaluation_metadata.py
 python 06_comparaison_nlp_llm.py
-```
-
-Explication :
-
-```text
-01 génère le catalogue JSON-LD
-02 insère les ressources dans MongoDB Atlas
-03 teste les requêtes MongoDB
-04 génère l’enrichissement LLM
-05 génère l’évaluation des métadonnées
-06 génère la comparaison NLP vs LLM
+python 07_corpus_annote.py
+python 08_llm_local_ollama.py
+python 09_classification_documents.py
+python 10_classification_llm.py
 ```
 
 ---
 
-## 9. Fichiers générés
+## 9. Interface de démonstration
 
-### `catalogue.jsonld`
+Une mini interface web (Flask) permet de démontrer le pipeline :
 
-Catalogue FAIR structuré selon DCAT / JSON-LD.
+```powershell
+python mini_web/app.py
+```
 
-Contient :
+Puis ouvrir http://localhost:5000 dans le navigateur.
 
-- `dcat:Catalog`
-- `dcat:Dataset`
-- `dct:title`
-- `dct:creator`
-- `dct:format`
-- `dct:description`
-- `dcat:keyword`
-- `concepts`
-
----
-
-### `llm_enrichment_groq.json`
-
-Résultats générés par le LLM Groq.
-
-Contient :
-
-- `llm_description`
-- `llm_keywords`
-- `llm_concepts`
-
----
-
-### `evaluation_metadata.xlsx`
-
-Fichier Excel d’évaluation de la complétude des métadonnées.
-
----
-
-### `comparaison_nlp_llm.xlsx`
-
-Fichier Excel comparant :
-
-- les mots-clés NLP et LLM ;
-- les descriptions NLP et LLM ;
-- les concepts NLP et LLM.
+L'utilisateur dépose un fichier pédagogique ; le pipeline complet est
+exécuté (extraction, mapping DCAT, enrichissement NLP et LLM,
+classification) et le rapport est sauvegardé dans MongoDB, avec
+l'historique des fichiers déjà analysés. Le corpus de référence du
+TF-IDF s'enrichit à chaque document analysé : le catalogue « apprend »
+au fil de l'utilisation.
 
 ---
 
 ## 10. Technologies utilisées
 
-### Extraction
+Extraction :
 
 ```text
-pypdf
-pdfplumber
-python-docx
-python-pptx
+pypdf, pdfplumber, python-docx, python-pptx
 ```
 
-### NLP
+NLP et classification :
 
 ```text
-nltk
-scikit-learn
-TF-IDF
-n-grams
+nltk, scikit-learn (TF-IDF, n-grams, Naive Bayes, SVM)
 ```
 
-### LLM
+LLM :
 
 ```text
-Groq API
-openai/gpt-oss-20b
+Groq API (openai/gpt-oss-20b), Ollama (qwen2.5:1.5b)
 ```
 
-### Base de données
+Base de données :
 
 ```text
-MongoDB Atlas
-pymongo
+MongoDB Atlas, pymongo
 ```
 
-### Évaluation Excel
+Interface :
+
+```text
+Flask
+```
+
+Évaluation :
 
 ```text
 openpyxl
@@ -400,49 +362,41 @@ openpyxl
 
 ---
 
-## 11. Fonctionnalités actuelles
+## 11. Résultats de la classification
 
-Fonctionnalités déjà réalisées :
+Corpus annoté : 60 documents répartis en 5 catégories (cours, tp,
+examen, fiche_module, presentation), vérité terrain dans `labels.csv`.
 
-- extraction multi-format : PDF, DOCX, TXT, PPTX ;
-- mapping vers DCAT ;
-- génération d’un catalogue JSON-LD ;
-- extraction de mots-clés avec TF-IDF ;
-- extraction de concepts avec n-grams ;
-- génération d’une description synthétique NLP ;
-- stockage dans MongoDB Atlas ;
-- enrichissement LLM via Groq ;
-- comparaison NLP vs LLM ;
-- évaluation des métadonnées.
+| Méthode | Accuracy | F1 (macro) |
+|---|---|---|
+| Groq zero-shot (gpt-oss-20b) | **93,3 %** | **93,3 %** |
+| TF-IDF + SVM | 87,5 % | 82,9 % |
+| Ollama zero-shot (qwen2.5:1.5b) | 80,0 % | 79,8 % |
+| TF-IDF + Naive Bayes | 66,7 % | 65,4 % |
 
----
-
-## 12. Fonctionnalités restantes / perspectives
-
-À compléter plus tard :
-
-- ajout d’un deuxième modèle LLM local ;
-- amélioration de l’évaluation qualitative ;
-- classification automatique si le corpus contient plusieurs catégories ;
-- rédaction finale du rapport technique.
+La classification zero-shot par le modèle distant atteint la meilleure
+accuracy, sans aucune phase d'entraînement.
 
 ---
 
-## 13. Remarque sur la classification
+## 12. Perspectives
 
-La partie classification est optionnelle dans le sujet.
-
-Elle pourra être réalisée si le corpus contient suffisamment de documents annotés avec plusieurs catégories différentes.
-
-Approches possibles :
-
-- TF-IDF + Naïve Bayes ;
-- TF-IDF + SVM ;
-- classification zero-shot avec LLM.
+- évaluer le pipeline sur un corpus institutionnel plus grand et plus
+  diversifié ;
+- compléter le TF-IDF par une détection des noms propres et du
+  vocabulaire de consigne ;
+- remplacer ou compléter MongoDB par Elasticsearch pour une recherche
+  plein texte avancée ;
+- ajouter l'authentification et la gestion multi-utilisateurs à
+  l'interface de démonstration ;
+- explorer d'autres techniques NLP et d'autres modèles de langage.
 
 ---
 
-## 14. Auteur
+## 13. Auteurs
 
-Yosri Nawach
-Élève ingénieur en 1ère année — ENSI
+Yosri Nawach et Mohamed Mokhtar Khaled
+
+Stage d'été — Laboratoire RIADI (LR99ES26), ENSI, Université de la Manouba
+
+Encadrante : Mme Manel Ben Sassi
