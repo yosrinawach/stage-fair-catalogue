@@ -121,8 +121,8 @@ def generer_excel_evaluation(catalogue, fichier_sortie="evaluation_metadata.xlsx
             ", ".join(vides),
             liste_vers_texte(ressource.get("dcat:keyword")),
             liste_vers_texte(ressource.get("concepts")),
-            "",   # note manuelle mots-clés
-            ""    # note manuelle description
+            "",  
+            ""    
         ])
 
     # ================================

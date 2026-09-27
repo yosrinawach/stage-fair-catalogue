@@ -179,7 +179,7 @@ python 03_mongo_queries.py
 Utilise l’API Groq avec le modèle :
 
 ```text
-llama-3.1-8b-instant
+openai/gpt-oss-20b
 ```
 
 Il génère :
@@ -382,7 +382,7 @@ n-grams
 
 ```text
 Groq API
-llama-3.1-8b-instant
+openai/gpt-oss-20b
 ```
 
 ### Base de données
@@ -444,5 +444,5 @@ Approches possibles :
 
 ## 14. Auteur
 
-Yosri Nawach  
+Yosri Nawach
 Élève ingénieur en 1ère année — ENSI

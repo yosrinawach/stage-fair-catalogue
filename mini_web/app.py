@@ -17,10 +17,6 @@ load_dotenv()
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-# ===== FIX GROQ n°1 (25/08/2026) =====
-# Ancien : "qwen/qwen3.6-27b" -> modèle à raisonnement (<think>) qui consomme
-# tout le budget de tokens, d'où "Erreur parsing JSON" + classification "unknown".
-# Nouveau : "openai/gpt-oss-20b" + reasoning_format="hidden" (voir FIX n°2 et n°3).
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip()
 
 OLLAMA_MODEL = "qwen2.5:1.5b"
@@ -28,7 +24,7 @@ OLLAMA_URL_CHAT = "http://localhost:11434/api/chat"
 
 
 # --------------------------------------------------
-# 1bis. Connexion MongoDB (historique + futur corpus)
+# Connexion MongoDB (historique + futur corpus)
 # --------------------------------------------------
 MONGO_URI = os.getenv("MONGO_URI")
 
@@ -42,15 +38,13 @@ if MONGO_URI:
 
 
 # --------------------------------------------------
-# 1ter. Corpus de référence pour le TF-IDF (étape 6)
+# Corpus de référence pour le TF-IDF 
 # --------------------------------------------------
 _CORPUS_DATASET_CACHE = None
 
 
 def corpus_dataset():
-    """Textes du dataset de classification (amorçage du corpus).
-
-    Mis en cache : ces fichiers ne changent pas pendant que le serveur tourne."""
+   
     global _CORPUS_DATASET_CACHE
     if _CORPUS_DATASET_CACHE is not None:
         return _CORPUS_DATASET_CACHE
@@ -65,16 +59,13 @@ def corpus_dataset():
                     textes.append(fichier.read_text(encoding="utf-8", errors="ignore")[:5000])
                 except Exception:
                     pass
-            break   # on utilise la première version du dataset trouvée
+            break   
 
     _CORPUS_DATASET_CACHE = textes
     return textes
 
 
 def corpus_mongodb():
-    """Textes des fichiers DÉJÀ ANALYSÉS (stockés dans MongoDB).
-
-    PAS de cache : le corpus grandit à chaque upload !"""
     if collection_catalogue is None:
         return []
     try:
@@ -86,10 +77,6 @@ def corpus_mongodb():
 
 
 def construire_corpus_reference():
-    """Corpus de référence complet = dataset + fichiers déjà analysés.
-
-    Plus on upload de fichiers, plus l'IDF du TF-IDF est précis :
-    c'est le « catalogue qui apprend »."""
     return corpus_dataset() + corpus_mongodb()
 
 
@@ -134,7 +121,6 @@ def allowed_file(filename):
 
 
 def nettoyer_reponse_json(contenu):
-    """Filet de sécurité : extrait le JSON même si le modèle ajoute du texte autour."""
     contenu = contenu.strip()
 
     if contenu.startswith("```json"):
@@ -145,9 +131,6 @@ def nettoyer_reponse_json(contenu):
     elif contenu.startswith("```"):
         contenu = contenu.replace("```", "")
         contenu = contenu.strip()
-
-    # Si le modèle ajoute du texte avant/après le JSON,
-    # on tente de garder seulement ce qui est entre { et }.
     if "{" in contenu and "}" in contenu:
         debut = contenu.find("{")
         fin = contenu.rfind("}") + 1
@@ -213,10 +196,6 @@ def enrichir_avec_groq(titre, texte):
         client = Groq(api_key=GROQ_API_KEY)
         prompt = construire_prompt_enrichissement(titre, texte)
 
-        # ===== FIX GROQ n°2 (25/08/2026) =====
-        # - reasoning_format="hidden"   : masque le bloc de raisonnement du modèle
-        # - response_format json_object : force l'API à renvoyer du JSON valide
-        # - max_tokens 700 -> 1500      : marge pour la réponse complète
         response = client.chat.completions.create(
             model=GROQ_MODEL,
             messages=[
@@ -356,10 +335,6 @@ Document :
 
 def nettoyer_categorie(reponse):
     reponse = (reponse or "").strip().lower()
-
-    # Correction bug (26/08) : si le modèle renvoie une réponse VIDE
-    # (raisonnement qui a consommé tout le budget de tokens),
-    # splitlines() ne renvoie aucune ligne -> ne pas planter.
     lignes = reponse.splitlines()
     if not lignes:
         return "unknown"
@@ -390,12 +365,6 @@ def classifier_groq(texte):
 
         client = Groq(api_key=GROQ_API_KEY)
         prompt = construire_prompt_classification(texte)
-
-        # ===== FIX GROQ n°3 (25/08/2026) =====
-        # - reasoning_format="hidden" : masque le raisonnement
-        # - max_tokens 20 -> 300 : 20 était trop petit, et même 100 pouvait
-        #   être mangé entièrement par le raisonnement du modèle sur certains
-        #   documents -> réponse vide (bug corrigé aussi dans nettoyer_categorie)
         response = client.chat.completions.create(
             model=GROQ_MODEL,
             messages=[
@@ -481,21 +450,11 @@ def classifier_ollama(texte):
 # 10bis. Sauvegarde du rapport dans MongoDB (historique)
 # --------------------------------------------------
 def sauvegarder_rapport(nom_fichier, type_doc, texte, rapport):
-    """Enregistre (ou met à jour) le rapport d'un fichier dans MongoDB.
-
-    Règle de design choisie :
-      même nom de fichier -> UPDATE (on remplace l'ancien rapport,
-      avec la NOUVELLE date et le drapeau 'updated' pour l'icône).
-
-    Retourne {"ok": ..., "update": ..., "erreur": ...}.
-    Important : si MongoDB est en panne, l'upload doit continuer
-    de marcher (dégradation gracieuse)."""
     if collection_catalogue is None:
         return {"ok": False, "update": False,
                 "erreur": "MONGO_URI absente du .env"}
 
     try:
-        # Ce fichier avait-il déjà été uploadé ? (pour l'icône 'updated')
         deja_present = collection_catalogue.find_one(
             {"nom_fichier": nom_fichier}, {"_id": 1}
         ) is not None
@@ -504,13 +463,13 @@ def sauvegarder_rapport(nom_fichier, type_doc, texte, rapport):
             "nom_fichier": nom_fichier,
             "date_upload": datetime.now().isoformat(timespec="seconds"),
             "type": type_doc,
-            "updated": deja_present,      # True si c'est un re-upload
-            "texte": texte[:20000],       # stocké pour le futur corpus
-            "rapport": rapport,           # le rapport complet
+            "updated": deja_present,      
+            "texte": texte[:20000],       
+            "rapport": rapport,           
         }
 
         collection_catalogue.update_one(
-            {"nom_fichier": nom_fichier},  # même nom -> remplace
+            {"nom_fichier": nom_fichier}, 
             {"$set": document},
             upsert=True,
         )
@@ -538,11 +497,7 @@ REGLES_TYPE = {
 
 
 def classifier_par_regles(texte):
-    """Classification de secours par comptage de mots-clés caractéristiques.
-
-    Utilisée SEULEMENT si les deux LLM (Groq et Ollama) sont indisponibles :
-    le résultat est moins fin qu'un LLM, mais toujours défini —
-    l'historique n'affiche plus jamais « inconnu »."""
+    
     t = " " + texte.lower() + " "
     scores = {}
     for type_doc, indices in REGLES_TYPE.items():
@@ -550,7 +505,7 @@ def classifier_par_regles(texte):
 
     meilleur = max(scores, key=lambda k: scores[k])
     if scores[meilleur] == 0:
-        return "cours"   # valeur par défaut : document explicatif
+        return "cours"  
     return meilleur
 
 
@@ -614,10 +569,10 @@ def upload_file():
         reponse = {
             "file_name": file.filename,
 
-            # Compatibilité avec le frontend actuel
+         
             "metadata": fiche,
 
-            # Résultat DCAT
+         
             "dcat": fiche,
 
             # Résultats NLP
@@ -641,9 +596,7 @@ def upload_file():
             }
         }
 
-        # Le type pour l'historique = la meilleure classification dispo.
-        # Filet de secours : si les deux LLM échouent, on utilise les règles
-        # heuristiques (jamais « inconnu »).
+
         type_pour_historique = (
             groq_classification.get("document_type")
             or (ollama_classification or {}).get("document_type")
@@ -665,15 +618,7 @@ def upload_file():
 # --------------------------------------------------
 @app.route("/historique", methods=["GET"])
 def historique():
-    """Renvoie les 10 derniers fichiers analysés + la taille du corpus.
-
-    Décisions de design :
-      - nom + date + type (+ drapeau 'updated' pour l'icône)
-      - 10 derniers maximum
-      - on ne renvoie PAS le rapport complet ni le texte : la liste doit
-        rester LÉGÈRE (le 'texte' fait jusqu'à 20 000 caractères !)
-      - corpus_total = dataset + fichiers analysés : affiché dans la
-        sidebar, il rend visible le « catalogue qui apprend »."""
+    
     if collection_catalogue is None:
         return jsonify({"erreur": "MongoDB non configuré",
                         "fichiers": [],
@@ -681,17 +626,16 @@ def historique():
 
     try:
         curseur = collection_catalogue.find(
-            {},                        # tous les documents
-            {                          # projection : uniquement ces champs
-                "_id": 0,              # on cache l'identifiant interne MongoDB
+            {},                       
+            {                         
+                "_id": 0,            
                 "nom_fichier": 1,
                 "date_upload": 1,
                 "type": 1,
                 "updated": 1,
             }
-        ).sort("date_upload", -1).limit(10)   # du plus récent au plus ancien, max 10
+        ).sort("date_upload", -1).limit(10)  
 
-        # Taille du corpus de référence (pour le badge de la sidebar)
         corpus_total = len(corpus_dataset()) + collection_catalogue.count_documents({})
 
         return jsonify({"fichiers": list(curseur), "corpus_total": corpus_total})
@@ -706,21 +650,10 @@ def historique():
 # --------------------------------------------------
 @app.route("/rapport/<nom_fichier>", methods=["GET", "DELETE"])
 def rapport(nom_fichier):
-    """Gère la ressource « rapport d'un fichier » :
-
-       GET    /rapport/zaz.pdf  -> renvoie le rapport complet
-       DELETE /rapport/zaz.pdf  -> supprime le fichier du catalogue
-
-    Pourquoi la MÊME URL pour les deux ? Convention REST : une URL =
-    une ressource ; c'est le VERBE HTTP qui indique l'action. On évite
-    ainsi une route /supprimer/... qui dupliquerait la même ressource.
-
-    On ne renvoie PAS le champ 'texte' (jusqu'à 20 000 caractères
-    réservés au corpus) : seulement métadonnées + rapport."""
+   
     if collection_catalogue is None:
         return jsonify({"erreur": "MongoDB non configuré"}), 503
 
-    # ---------- DELETE : suppression (bouton 🗑️ de la sidebar) ----------
     if request.method == "DELETE":
         try:
             resultat = collection_catalogue.delete_one({"nom_fichier": nom_fichier})
@@ -733,11 +666,10 @@ def rapport(nom_fichier):
         except Exception as e:
             return jsonify({"erreur": str(e)}), 500
 
-    # ---------- GET : consultation (comportement existant) ----------
     try:
         document = collection_catalogue.find_one(
             {"nom_fichier": nom_fichier},
-            {"_id": 0, "texte": 0}   # exclusion : on cache l'id interne et le texte brut
+            {"_id": 0, "texte": 0}  
         )
 
         if document is None:
@@ -758,9 +690,7 @@ from flask import send_file
 
 
 def _lire_xlsx(chemin):
-    """Lit un fichier Excel de résultats et renvoie ses feuilles en dict.
-
-    Retourne None si le fichier est introuvable."""
+   
     try:
         wb = load_workbook(chemin, data_only=True)
         feuilles = {}
@@ -777,11 +707,7 @@ def _lire_xlsx(chemin):
 
 @app.route("/resultats", methods=["GET"])
 def resultats():
-    """Renvoie les résultats officiels de l'évaluation de la classification.
-
-    On lit les fichiers Excel générés par les scripts 09 et 10 plutôt
-    que de relancer les calculs : les chiffres affichés sont exactement
-    ceux du rapport (reproductibilité de la démonstration)."""
+   
     racine = Path(__file__).resolve().parent.parent
 
     ml = _lire_xlsx(racine / "classification_results.xlsx")
@@ -797,10 +723,7 @@ def resultats():
 
 @app.route("/export/excel", methods=["GET"])
 def export_excel():
-    """Génère un fichier Excel de synthèse (téléchargement).
-
-    Regroupe les métriques des 4 méthodes de classification :
-    TF-IDF + Naive Bayes, TF-IDF + SVM, Groq et Ollama (zero-shot)."""
+    
     racine = Path(__file__).resolve().parent.parent
 
     ml = _lire_xlsx(racine / "classification_results.xlsx")
@@ -809,7 +732,6 @@ def export_excel():
     if ml is None and llm is None:
         return jsonify({"erreur": "Aucun résultat à exporter"}), 404
 
-    # Construction du classeur de synthèse en mémoire
     wb = Workbook()
     ws = wb.active
     ws.title = "synthese"
@@ -821,7 +743,6 @@ def export_excel():
             for ligne in source["summary"][1:]:   # on saute l'en-tête
                 ws.append(ligne)
 
-    # Largeur des colonnes pour la lisibilité
     for colonne in ws.columns:
         ws.column_dimensions[colonne[0].column_letter].width = 24
 

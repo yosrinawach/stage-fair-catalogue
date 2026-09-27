@@ -1,123 +1,334 @@
 [
   {
-    "@id": "urn:ressource:Module_Handbook-AdvancedBusinessIntelligence-15_(1)_pdf",
-    "dct:title": "Advanced Business intelligence",
-    "llm_model": "llama-3.1-8b-instant via Groq",
-    "llm_description": "Cette formation se concentre sur les nouvelles technologies et pratiques d'intégration, de stockage et d'analyse de données hétérogènes pour soutenir la prise de décision commerciale dans un environnement distribué.",
+    "@id": "urn:ressource:1-interpolation_numerique_pdf",
+    "dct:title": "Vide",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "La ressource expose une formule d'interpolation polynomiale, illustrée par des expressions contenant des identifiants cid.",
     "llm_keywords": [
-      "BI",
-      "Big Data",
-      "Data Lake",
-      "NoSQL",
-      "Intelligence d'Affaires"
+      "interpolation",
+      "polynôme",
+      "pts",
+      "eme",
+      "cid"
     ],
     "llm_concepts": [
-      "Intelligence d'Affaires",
-      "Données Massives",
-      "Data Lake",
-      "Stockage NoSQL",
-      "Analyse Multidimensionnelle"
+      "cid 89",
+      "cid 48",
+      "cid 88",
+      "cid 54",
+      "89 cid"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:C_Numerique__Chapitre_3__to_student_pdf",
+    "dct:title": "Aucun titre de diapositive",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Les opérateurs de transcodage sont des éléments logiques utilisés pour transformer des signaux ou données. Ils incluent des fonctions d'aiguillage et de multiplexage.",
+    "llm_keywords": [
+      "opérateurs",
+      "transcodage",
+      "logiques",
+      "aiguillage",
+      "multiplexeurs"
+    ],
+    "llm_concepts": [
+      "opérateurs de transcodage",
+      "opérateurs d'aiguillage",
+      "opérations arithmétiques",
+      "aiguillage multiplexeurs",
+      "décodeur vers"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Chap2-Modèle_Entité_Association_pdf",
+    "dct:title": "Microsoft PowerPoint - Chapitre2-Modèle Entité Association",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Modèle Entité-Association illustré dans PowerPoint, présentant les entités et leurs associations.",
+    "llm_keywords": [
+      "association",
+      "entité",
+      "attribut",
+      "nom",
+      "auteur"
+    ],
+    "llm_concepts": [
+      "validation schéma",
+      "règles validation",
+      "base données",
+      "entité association",
+      "occurrence entité"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Chapitre_3_micro_8086_micp_pdf",
+    "dct:title": "Microsoft PowerPoint - Chapitre 3_micro 8086_micp.pptx",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Présentation des caractéristiques du microprocesseur 8086, notamment ses 16 bits de données, la taille de la mémoire et le bus de données.",
+    "llm_keywords": [
+      "8086",
+      "microprocesseur",
+      "segment",
+      "bus",
+      "mémoire"
+    ],
+    "llm_concepts": [
+      "16 bits",
+      "bus adresses",
+      "poids faible",
+      "adresse physique",
+      "poids fort"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:EXA_2016_(1)_pdf",
+    "dct:title": "Vide",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Ressource vide.",
+    "llm_keywords": [],
+    "llm_concepts": [],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:GL#1-2_Intoduction_YJ_2026_pdf",
+    "dct:title": "GL1_Intoduction_YJ_2026",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Introduction au génie logiciel, présentant les bases du développement logiciel et les principes fondamentaux du génie logiciel.",
+    "llm_keywords": [
+      "logiciel",
+      "génie logiciel",
+      "cours gl",
+      "acoo",
+      "introduction"
+    ],
+    "llm_concepts": [
+      "cours gl",
+      "gl acoo",
+      "génie logiciel",
+      "acoo ensi",
+      "chapitre section"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:micro_exa_24_25_pdf",
+    "dct:title": "Vide",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "",
+    "llm_keywords": [],
+    "llm_concepts": [],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Module_Handbook-AdvancedBusinessIntelligence-15_(1)_pdf",
+    "dct:title": "Advanced Business intelligence",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Ce cours explore les technologies, applications et pratiques de l’intégration, du stockage et de l’analyse multidimensionnelle de données massives et hétérogènes pour soutenir la prise de décision commerciale dans un environnement distribué.",
+    "llm_keywords": [
+      "intelligence d'affaires",
+      "big data",
+      "lacs de données",
+      "architecture BI",
+      "données massives"
+    ],
+    "llm_concepts": [
+      "intelligence d'affaires",
+      "big data",
+      "lacs de données",
+      "architecture BI",
+      "données massives"
     ],
     "raw_response": ""
   },
   {
     "@id": "urn:ressource:Module_Handbook-BI-30H_(1)_pdf",
     "dct:title": "Business intelligence",
-    "llm_model": "llama-3.1-8b-instant via Groq",
-    "llm_description": "Cette ressource pédagogique explore les technologies et les pratiques d'intégration de données hétérogènes pour soutenir la prise de décision commerciale.",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Ce cours couvre les technologies, applications et pratiques d’intégration de données hétérogènes, de stockage, d’analyse multidimensionnelle et de visualisation pour soutenir la prise de décision d’entreprise.",
     "llm_keywords": [
-      "intelligence",
-      "données",
-      "business",
-      "analyse"
+      "intégration de données",
+      "entreprise",
+      "visualisation",
+      "architecture BI",
+      "OLAP"
     ],
     "llm_concepts": [
       "intelligence d'affaires",
-      "intégration de données",
-      "stockage de données",
-      "analyse multidimensionnelle"
+      "entrepôt de données",
+      "intégration de données hétérogènes",
+      "analyse multidimensionnelle",
+      "visualisation décisionnelle"
     ],
     "raw_response": ""
   },
   {
     "@id": "urn:ressource:Module_Handbook-BI-IF-15_docx",
     "dct:title": "Advanced Business intelligence",
-    "llm_model": "llama-3.1-8b-instant via Groq",
-    "llm_description": "Cette formation traite des technologies, applications et pratiques d'intégration, stockage, analyse multidimensionnelle et visualisation de données hétérogènes pour soutenir la prise de décision commerciale.",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Ce cours couvre les technologies, applications et pratiques d’intégration de données hétérogènes, de stockage, d’analyse multidimensionnelle et de visualisation pour soutenir la prise de décision en entreprise. Il prépare les étudiants à concevoir et planifier des architectures BI adaptées aux environnements professionnels.",
     "llm_keywords": [
-      "intelligence",
-      "affaires",
-      "données",
-      "analyse",
-      "visualisation"
+      "intégration de données",
+      "entrepôt de données",
+      "OLAP",
+      "visualisation multidimensionnelle",
+      "architecture BI"
     ],
     "llm_concepts": [
-      "intelligence d'affaires",
-      "intégration de données",
-      "analyse multidimensionnelle",
-      "prise de décision",
-      "gestion de données"
+      "intégration de données hétérogènes",
+      "entrepôt de données",
+      "OLAP",
+      "visualisation multidimensionnelle",
+      "architecture BI"
     ],
     "raw_response": ""
   },
   {
     "@id": "urn:ressource:Module_Handbook-BI-IF-15_pdf",
     "dct:title": "Advanced Business intelligence",
-    "llm_model": "llama-3.1-8b-instant via Groq",
-    "llm_description": "Cette formation présente les technologies, applications et pratiques d'intégration, de stockage et d'analyse de données multidimensionnelles pour soutenir la prise de décision commerciale.",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Ce cours couvre les technologies, applications et pratiques d’intégration hétérogène de données, de stockage, d’analyse multidimensionnelle et de visualisation pour soutenir la prise de décision en entreprise.",
     "llm_keywords": [
-      "intelligence",
-      "affaires",
-      "données",
-      "analyse",
-      "business"
+      "intégration de données",
+      "BI",
+      "OLAP",
+      "data warehousing",
+      "visualisation"
     ],
     "llm_concepts": [
-      "intelligence d'affaires",
-      "intégration de données",
-      "analyse de données",
-      "prise de décision",
-      "architecture BI"
+      "intégration de données hétérogènes",
+      "architecture BI",
+      "analyse multidimensionnelle",
+      "visualisation décisionnelle",
+      "technologies BI"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:ProgC-S5_pdf",
+    "dct:title": "Programmation de Gestion",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Exemple de code C affichant un nom via printf.",
+    "llm_keywords": [
+      "printf",
+      "int",
+      "nom",
+      "char",
+      "moyenne"
+    ],
+    "llm_concepts": [
+      "280 160",
+      "430 270",
+      "450 450",
+      "570 400",
+      "600 430"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:Systèmes-linéaires-continus_pdf",
+    "dct:title": "Microsoft PowerPoint - cours_MI",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "La réponse d'un système à une entrée x est la convolution de x avec la réponse impulsionnelle h.",
+    "llm_keywords": [
+      "système",
+      "convolution",
+      "signal",
+      "réponse",
+      "impulsionnelle"
+    ],
+    "llm_concepts": [
+      "réponse impulsionnelle",
+      "réponse système",
+      "entrée quelconque",
+      "convolution",
+      "système"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:TD_N°2_2025_2026_(1)_pdf",
+    "dct:title": "Microsoft Word - TD NÂ°2_2025.docx",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Exercice de théorie de l'information visant à déterminer l'expression de la probabilité d'erreur par symbole en fonction de l'énergie E.",
+    "llm_keywords": [
+      "probabilité d'erreur",
+      "symboles",
+      "énergie",
+      "exercice",
+      "information"
+    ],
+    "llm_concepts": [
+      "probabilité d'erreur",
+      "exercice de théorie de l'information",
+      "fonction de l'énergie",
+      "symboles de transmission",
+      "analyse de probabilité"
+    ],
+    "raw_response": ""
+  },
+  {
+    "@id": "urn:ressource:TD1_(2)_pdf",
+    "dct:title": "Microsoft Word - TD1 GL 2023-2024(1).docx",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "TD1 : Introduction au Génie Logiciel. La spécification de ce que le logiciel doit faire est détenue par le client du logiciel.",
+    "llm_keywords": [
+      "logiciel",
+      "développement",
+      "client",
+      "génie",
+      "génie logiciel"
+    ],
+    "llm_concepts": [
+      "génie logiciel",
+      "critères qualité",
+      "changement logiciels",
+      "chaque équipe",
+      "client logiciel"
     ],
     "raw_response": ""
   },
   {
     "@id": "urn:ressource:test_module_handbook_docx",
     "dct:title": "Data Mining",
-    "llm_model": "llama-3.1-8b-instant via Groq",
-    "llm_description": "Cette ressource présente les concepts de fouille de données, de classification, de regroupement et d'apprentissage automatique.",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Ce module présente les concepts de fouille de données, de classification, de clustering et d'apprentissage automatique.",
     "llm_keywords": [
       "fouille de données",
       "classification",
-      "regroupement",
+      "clustering",
       "apprentissage automatique",
-      "mining"
+      "machine learning"
     ],
     "llm_concepts": [
       "fouille de données",
-      "classification et regroupement",
+      "classification",
+      "clustering",
       "apprentissage automatique",
-      "regroupement de données"
+      "algorithmes de classification"
     ],
     "raw_response": ""
   },
   {
     "@id": "urn:ressource:test_presentation_bi_pptx",
     "dct:title": "Introduction to Data Warehousing",
-    "llm_model": "llama-3.1-8b-instant via Groq",
-    "llm_description": "Comprendre l'intégration de données, l'analyse multidimensionnelle et la création de rapports dans le contexte de la business intelligence.",
+    "llm_model": "openai/gpt-oss-20b via Groq",
+    "llm_description": "Cette ressource introduit les fondamentaux du Data Warehousing, couvrant l'intégration des données, l'analyse multidimensionnelle via OLAP, les processus ETL et la création de tableaux de bord pour la Business Intelligence.",
     "llm_keywords": [
+      "analysis reporting",
       "dashboards",
-      "reporting",
-      "data",
-      "warehousing",
-      "intelligence"
+      "etl dashboards",
+      "dashboards learning",
+      "data"
     ],
     "llm_concepts": [
-      "intelligence d'affaires",
-      "analyse multidimensionnelle",
-      "intégration de données",
-      "dashboards"
+      "analysis reporting",
+      "dashboards learning",
+      "etl dashboards",
+      "integration multidimensional",
+      "intelligence olap"
     ],
     "raw_response": ""
   }
